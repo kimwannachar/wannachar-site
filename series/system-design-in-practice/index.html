@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Design in Practice — ซีรีส์ — Kim Wannachar</title>
+<meta name="description" content="system design ฉบับสนามจริง ที่มีทั้งข้อจำกัด การเมือง และ deadline อยู่ในสมการ">
+<meta property="og:title" content="System Design in Practice">
+<meta property="og:description" content="system design ฉบับสนามจริง ที่มีทั้งข้อจำกัด การเมือง และ deadline อยู่ในสมการ">
+<meta property="og:image" content="https://www.wannachar.com/kim-avatar.png">
+<meta property="og:url" content="https://www.wannachar.com/series/system-design-in-practice/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="th_TH">
+<link rel="canonical" href="https://www.wannachar.com/series/system-design-in-practice/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Kim Wannachar" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Trirong:ital,wght@0,300;0,400;0,500;1,300&family=Anuphan:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FDF9FA;--pink:#F4D6E0;--pink-soft:#FAEBF0;--pink-deep:#DFA8BC;
+    --navy:#22304E;--navy-soft:#5D6A85;--navy-deep:#16213A;--line:#EDDFE4;--max:720px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Anuphan',sans-serif;background:var(--paper);color:var(--navy);line-height:1.85}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  nav{position:sticky;top:0;z-index:10;background:rgba(253,249,250,.92);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:'Trirong',serif;font-size:1.12rem;font-weight:500;
+    letter-spacing:.06em;text-decoration:none}
+  .logo span{color:var(--pink-deep)}
+  .back{font-size:.9rem;color:var(--navy-soft);text-decoration:none}
+  .back:hover{color:var(--navy-deep);text-decoration:underline}
+  main{padding:64px 0 80px}
+  .a-head{margin-bottom:40px}
+  .a-tag{font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--navy-soft)}
+  .a-tag.mind{color:#B0728C}
+  .a-tag.life{color:#4F7A5E}
+  h1{font-family:'Trirong',serif;font-size:clamp(1.6rem,4.4vw,2.3rem);line-height:1.55;
+    font-weight:400;color:var(--navy-deep);margin:12px 0 14px}
+  .a-meta{font-family:'Trirong',serif;font-style:italic;font-size:.9rem;color:var(--navy-soft)}
+  .content{margin-top:8px}
+  .content p{margin:20px 0}
+  .content h3,.content h4{font-family:'Trirong',serif;font-weight:500;
+    color:var(--navy-deep);margin:36px 0 6px;line-height:1.6}
+  .content h3{font-size:1.35rem}
+  .content h4{font-size:1.12rem}
+  .content ul,.content ol{margin:20px 0;padding-left:26px}
+  .content li{margin:8px 0}
+  .content figure{margin:32px 0}
+  .content img{max-width:100%;height:auto;display:block;margin:0 auto}
+  .content figcaption{text-align:center;font-size:.82rem;color:var(--navy-soft);
+    margin-top:10px;font-style:italic}
+  .content blockquote{border-left:3px solid var(--pink-deep);background:var(--pink-soft);
+    padding:16px 22px;margin:28px 0;color:var(--navy-deep)}
+  .content pre{background:var(--navy-deep);color:#EFE6EA;padding:18px 20px;
+    overflow-x:auto;font-size:.85rem;line-height:1.6;margin:24px 0}
+  .content code{font-family:ui-monospace,Menlo,monospace}
+  .content a{color:var(--navy-deep);text-decoration:underline;
+    text-decoration-color:var(--pink-deep);text-underline-offset:3px}
+  .content hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+  .a-foot{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);
+    font-size:.88rem;color:var(--navy-soft)}
+  .a-foot a{color:var(--navy-deep)}
+  .a-journal{display:flex;gap:14px;align-items:flex-start;margin-top:48px;padding:22px 24px;border:1px solid var(--line);background:#fff;font-size:.95rem;color:var(--navy-soft);line-height:1.75}
+  .a-journal-mark{color:#B8955A;letter-spacing:.3em;white-space:nowrap;padding-top:2px}
+  .a-journal b{color:var(--navy-deep);font-weight:500}
+  .a-journal a{color:var(--navy-deep);text-decoration:underline;text-decoration-color:#B8955A;text-underline-offset:3px}
+  .a-end{margin-top:40px;font-size:.95rem;color:var(--navy-soft);line-height:1.8}
+  .a-end p{margin:0 0 14px}
+  .a-end a,.a-end button{color:var(--navy-deep);text-decoration:underline;
+    text-decoration-color:var(--pink-deep);text-underline-offset:3px}
+  .a-end button{font:inherit;background:none;border:0;padding:0;cursor:pointer}
+  .a-label{font-family:'Trirong',serif;font-style:italic;color:var(--navy-soft);margin-right:6px}
+  .a-share a,.a-share button{margin:0 4px}
+  .a-author{display:flex;gap:16px;align-items:flex-start;margin-top:36px;padding-top:24px;
+    border-top:1px solid var(--line)}
+  .a-author img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
+  .a-author b{color:var(--navy-deep);font-weight:500}
+  .a-next{margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+  .a-next ul{list-style:none;margin:6px 0 0;padding:0}
+  .a-next li{margin:6px 0}
+  .a-next a{text-decoration:none;font-family:'Trirong',serif;font-size:1.05rem}
+  .a-next a:hover{text-decoration:underline;text-decoration-color:var(--pink-deep)}
+  .a-next small{color:var(--navy-soft);margin-left:6px}
+  footer{border-top:1px solid var(--line);padding:36px 0;background:var(--navy-deep);color:#EFE6EA}
+  .foot-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.85rem}
+  .foot-links{display:flex;gap:18px;flex-wrap:wrap}
+  .foot-inner a{color:#EFE6EA;text-decoration:none}
+  .foot-inner a:hover{text-decoration:underline;color:var(--pink)}
+
+  .s-list{list-style:none;margin:8px 0 0;padding:0}
+  .s-list li{padding:26px 0;border-bottom:1px solid var(--line)}
+  .s-list .ep{display:block;font-size:.7rem;font-weight:600;letter-spacing:.18em;color:var(--navy-soft)}
+  .s-list a{font-family:'Trirong',serif;font-size:1.25rem;color:var(--navy-deep);text-decoration:none}
+  .s-list a:hover{text-decoration:underline;text-decoration-color:var(--pink-deep)}
+  .s-list p{margin:6px 0 4px;color:var(--navy-soft);font-size:.95rem}
+  .s-desc{color:var(--navy-soft);max-width:56ch}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="logo" href="/">Kim <span>Wannachar</span></a>
+    <a class="back" href="/#series">← ซีรีส์ทั้งหมด</a>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <div class="a-head">
+      <span class="a-tag">ซีรีส์ · 5 ตอน</span>
+      <h1>System Design in Practice</h1>
+      <p class="s-desc">system design ฉบับสนามจริง ที่มีทั้งข้อจำกัด การเมือง และ deadline อยู่ในสมการ</p>
+    </div>
+    <ol class="s-list">
+      <li><span class="ep">ตอนที่ 1</span>
+        <a href="/articles/backend-for-frontend-bff/">Backend for Frontend (BFF)</a>
+        <p>รู้จัก pattern BFF — ออกแบบ backend ให้พอดีกับหน้าบ้านแต่ละแบบ แทนที่จะใช้ตัวเดียวเหมาไปหมด</p>
+        <span class="a-meta">ก.พ. 2024 · อ่าน 4 นาที</span></li>
+      <li><span class="ep">ตอนที่ 2</span>
+        <a href="/articles/protect-race-condition/">protect ‘race condition’</a>
+        <p>ออกแบบระบบไม่ให้เกิด race condition ก่อนไปเจอบน production กันค่ะ</p>
+        <span class="a-meta">ก.พ. 2025 · อ่าน 3 นาที</span></li>
+      <li><span class="ep">ตอนที่ 3</span>
+        <a href="/articles/resilient-system-design/">Resilient System Design</a>
+        <p>ออกแบบระบบให้ทำงานต่อได้ แม้ระบบต้นทางหรือปลายทางจะดับไป</p>
+        <span class="a-meta">มิ.ย. 2025 · อ่าน 2 นาที</span></li>
+      <li><span class="ep">ตอนที่ 4</span>
+        <a href="/articles/design-audit-log/">System Design — Audit Log</a>
+        <p>มาออกแบบ audit log ตามระดับการใช้งานกันนะคะ</p>
+        <span class="a-meta">มิ.ย. 2026 · อ่าน 2 นาที</span></li>
+      <li><span class="ep">ตอนที่ 5</span>
+        <a href="/articles/kafka/">“ทำไมไม่เชื่อ Kafka ไปเลย?”</a>
+        <p>บรรยากาศการประชุมค่อนไปทางอึดอัดนิดๆ หลังจากทีมฉันแจ้งทีมอื่นๆ ไปว่า เราต้องทำการ reconcile data เพื่อให้ได้มาซึ่ง ความน่าเชื่อถือของข้อมูล…</p>
+        <span class="a-meta">ก.ค. 2026 · อ่าน 2 นาที</span></li>
+    </ol>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div class="foot-links">
+      <a href="https://medium.com/@kimwannachar." target="_blank" rel="noopener">Medium</a>
+      <a href="https://www.facebook.com/wannachar.sujindawat" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.threads.com/@kimwannachar?hl=th" target="_blank" rel="noopener">Threads</a>
+      <a href="https://www.linkedin.com/in/kimwannachar/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:kimwannachar@gmail.com">Email</a>
+      <a href="/feed.xml">RSS</a>
+    </div>
+    <a href="/">© 2026 Kim Wannachar · wannachar.com</a>
+  </div>
+</footer>
+<script data-goatcounter="https://wannachar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

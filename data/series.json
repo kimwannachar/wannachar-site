@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "leadership-da-series",
+    "name": "Leadership da series",
+    "desc": "บันทึกการเดินทางจากคนทำระบบ สู่คนนำทีม ว่าด้วยบทเรียนที่ตำแหน่งไม่เคยสอน แต่สถานการณ์สอน",
+    "articles": ["leadership-da-series-1-self-check", "leadership-da-series-2-quick-win"]
+  },
+  {
+    "slug": "system-design-in-practice",
+    "name": "System Design in Practice",
+    "desc": "system design ฉบับสนามจริง ที่มีทั้งข้อจำกัด การเมือง และ deadline อยู่ในสมการ",
+    "articles": ["backend-for-frontend-bff", "protect-race-condition", "resilient-system-design", "design-audit-log", "kafka"]
+  },
+  {
+    "slug": "leading-change",
+    "name": "read “LEADING CHANGE”",
+    "desc": "อ่าน Leading Change ของ John Kotter ทีละบท แล้วจดสิ่งที่ได้",
+    "articles": ["read-leading-change-1-12", "read-leading-change-2-12"]
+  }
+]

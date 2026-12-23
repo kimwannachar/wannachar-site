@@ -31,6 +31,10 @@ ARTICLES_DIR = ROOT / "articles"
 ARTICLES_INDEX = ARTICLES_DIR / "index.html"
 FEED_PATH = ROOT / "feed.xml"
 OVERRIDES_PATH = ROOT / "data" / "medium-overrides.json"
+SERIES_PATH = ROOT / "data" / "series.json"
+SERIES_DIR = ROOT / "series"
+# Thai prose reads at roughly this many characters a minute (spaces excluded).
+READ_CHARS_PER_MIN = 800
 
 SITE = "https://www.wannachar.com"
 FEED_URL = "https://medium.com/feed/@kimwannachar."
@@ -251,11 +255,9 @@ EMAIL = "kimwannachar@gmail.com"
 SUBSCRIBE_URL = (f"mailto:{EMAIL}?subject="
                  + quote("สมัครรับจดหมายจากวรรณชา")
                  + "&body=" + quote("อยากรับบทความใหม่ทางอีเมลค่ะ/ครับ"))
-# Articles that belong to a numbered series: slug prefix → series name.
-SERIES_PREFIXES = {
-    "leadership-da-series-": "Leadership da series",
-    "read-leading-change-": "Leading Change",
-}
+# Visitor stats (GoatCounter, no cookies). Account code: wannachar.
+ANALYTICS = ('<script data-goatcounter="https://wannachar.goatcounter.com/count" '
+             'async src="//gc.zgo.at/count.js"></script>')
 CONTENT_START = "<!-- CONTENT:START -->"
 CONTENT_END = "<!-- CONTENT:END -->"
 
@@ -284,15 +286,33 @@ document.querySelectorAll('[data-copy]').forEach(function(b){
 </script>"""
 
 
+def load_series():
+    """Series definitions (data/series.json), articles listed in reading order."""
+    if not SERIES_PATH.exists():
+        return []
+    return json.loads(SERIES_PATH.read_text(encoding="utf-8"))
+
+
+def reading_minutes(content_html: str) -> int:
+    text = re.sub(r"<figure>.*?</figure>", " ", content_html, flags=re.S)
+    text = html.unescape(re.sub(r"<[^>]+>", " ", text))
+    chars = len(re.sub(r"\s+", "", text))
+    return max(1, round(chars / READ_CHARS_PER_MIN))
+
+
+def read_label(meta) -> str:
+    return f" · อ่าน {meta['read_min']} นาที" if meta.get("read_min") else ""
+
+
 def pick_next(meta, all_metas, n=2):
     """Up to n articles to read next: series neighbours first, then the
     closest articles (by date) in the same thread."""
     others = [m for m in all_metas if m["slug"] != meta["slug"]]
     picks = []
-    for prefix in SERIES_PREFIXES:
-        if meta["slug"].startswith(prefix):
-            series = sorted((m for m in all_metas if m["slug"].startswith(prefix)),
-                            key=lambda m: m["pub_iso"])
+    by_slug = {m["slug"]: m for m in all_metas}
+    for s in load_series():
+        if meta["slug"] in s["articles"]:
+            series = [by_slug[x] for x in s["articles"] if x in by_slug]
             i = [m["slug"] for m in series].index(meta["slug"])
             if i + 1 < len(series):
                 picks.append((series[i + 1], "ตอนถัดไป"))
@@ -407,7 +427,7 @@ def render_article_page(meta, content_html, extras_html=""):
     <div class="a-head">
       <span class="{tag_class}">{esc(meta["tag"])}</span>
       <h1>{esc(meta["title"])}</h1>
-      <div class="a-meta">{meta["date_th"]}</div>
+      <div class="a-meta">{meta["date_th"]}{read_label(meta)}</div>
     </div>
     <div class="content">
 {CONTENT_START}
@@ -422,6 +442,7 @@ def render_article_page(meta, content_html, extras_html=""):
 
 {SITE_FOOTER}
 {COPY_SCRIPT if extras_html else ""}
+{ANALYTICS}
 </body>
 </html>
 '''
@@ -437,7 +458,7 @@ def render_card(meta):
         <p>{esc(meta["desc"])}</p>
         <span class="tag tag-{meta["swatch"]}">{esc(meta["tag"])}</span>
       </div>
-      <span class="meta">{meta["date_th"]}</span>
+      <span class="meta">{meta["date_th"]}{read_label(meta)}</span>
     </article>'''
 
 
@@ -445,7 +466,7 @@ def render_row(meta):
     """One compact line for the full /articles/ index: colour dot, title, date."""
     esc = lambda s: html.escape(s, quote=False)
     pop_html = ' <span class="idx-pop" title="ยอดนิยม">👏</span>' if meta.get("popular") else ''
-    return f'''    <div class="idx-row">
+    return f'''    <div class="idx-row" data-thread="{meta["swatch"]}">
       <span class="idx-dot dot-{meta["swatch"]}" aria-hidden="true"></span>
       <a href="/articles/{meta["slug"]}/">{esc(meta["title"])}{pop_html}</a>
       <span class="idx-date">{meta["date_th"]}</span>
@@ -534,9 +555,87 @@ def refresh_article_pages(all_metas):
         if not page.exists():
             continue
         content_html = extract_content(page.read_text(encoding="utf-8"))
+        meta["read_min"] = reading_minutes(content_html)
         page.write_text(render_article_page(meta, content_html,
                                             render_extras(meta, all_metas)),
                         encoding="utf-8")
+
+
+def render_series_page(series, all_metas):
+    esc = lambda s: html.escape(s, quote=False)
+    esc_attr = lambda s: html.escape(s, quote=True)
+    by_slug = {m["slug"]: m for m in all_metas}
+    parts = [by_slug[x] for x in series["articles"] if x in by_slug]
+    rows = "\n".join(
+        f'''      <li><span class="ep">ตอนที่ {i}</span>
+        <a href="/articles/{m["slug"]}/">{esc(m["title"])}</a>
+        <p>{esc(m["desc"])}</p>
+        <span class="a-meta">{m["date_th"]}{read_label(m)}</span></li>'''
+        for i, m in enumerate(parts, start=1))
+    url = f"{SITE}/series/{series['slug']}/"
+    return f'''<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{esc(series["name"])} — ซีรีส์ — Kim Wannachar</title>
+<meta name="description" content="{esc_attr(series["desc"])}">
+<meta property="og:title" content="{esc_attr(series["name"])}">
+<meta property="og:description" content="{esc_attr(series["desc"])}">
+<meta property="og:image" content="{SITE}/kim-avatar.png">
+<meta property="og:url" content="{url}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="th_TH">
+<link rel="canonical" href="{url}">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Kim Wannachar" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Trirong:ital,wght@0,300;0,400;0,500;1,300&family=Anuphan:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>{ARTICLE_CSS}
+  .s-list{{list-style:none;margin:8px 0 0;padding:0}}
+  .s-list li{{padding:26px 0;border-bottom:1px solid var(--line)}}
+  .s-list .ep{{display:block;font-size:.7rem;font-weight:600;letter-spacing:.18em;color:var(--navy-soft)}}
+  .s-list a{{font-family:'Trirong',serif;font-size:1.25rem;color:var(--navy-deep);text-decoration:none}}
+  .s-list a:hover{{text-decoration:underline;text-decoration-color:var(--pink-deep)}}
+  .s-list p{{margin:6px 0 4px;color:var(--navy-soft);font-size:.95rem}}
+  .s-desc{{color:var(--navy-soft);max-width:56ch}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="logo" href="/">Kim <span>Wannachar</span></a>
+    <a class="back" href="/#series">← ซีรีส์ทั้งหมด</a>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <div class="a-head">
+      <span class="a-tag">ซีรีส์ · {len(parts)} ตอน</span>
+      <h1>{esc(series["name"])}</h1>
+      <p class="s-desc">{esc(series["desc"])}</p>
+    </div>
+    <ol class="s-list">
+{rows}
+    </ol>
+  </div>
+</main>
+
+{SITE_FOOTER}
+{ANALYTICS}
+</body>
+</html>
+'''
+
+
+def write_series_pages(all_metas):
+    for series in load_series():
+        out = SERIES_DIR / series["slug"] / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(render_series_page(series, all_metas), encoding="utf-8")
 
 
 def load_all_metas():
@@ -607,6 +706,7 @@ def main():
         all_metas = load_all_metas()
         refresh_article_pages(all_metas)
         write_indexes(all_metas)
+        write_series_pages(all_metas)
         build_feed()
         print(f"Refreshed {len(all_metas)} article pages from disk.")
         return
@@ -640,6 +740,7 @@ def main():
 
     refresh_article_pages(all_metas)
     write_indexes(all_metas)
+    write_series_pages(all_metas)
     total = build_feed()
     print(f"Refreshed {len(fresh)} pages from the feed; homepage teases the "
           f"latest {min(HOME_LATEST, total)}, /articles/ and feed.xml list {total}.")
