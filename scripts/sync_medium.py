@@ -255,8 +255,8 @@ EMAIL = "kimwannachar@gmail.com"
 SUBSCRIBE_URL = (f"mailto:{EMAIL}?subject="
                  + quote("สมัครรับจดหมายจากวรรณชา")
                  + "&body=" + quote("อยากรับบทความใหม่ทางอีเมลค่ะ/ครับ"))
-# Visitor stats (GoatCounter, no cookies). Account code: wannachar.
-ANALYTICS = ('<script data-goatcounter="https://wannachar.goatcounter.com/count" '
+# Visitor stats (GoatCounter, no cookies). Account code: kimwannachar.
+ANALYTICS = ('<script data-goatcounter="https://kimwannachar.goatcounter.com/count" '
              'async src="//gc.zgo.at/count.js"></script>')
 CONTENT_START = "<!-- CONTENT:START -->"
 CONTENT_END = "<!-- CONTENT:END -->"
