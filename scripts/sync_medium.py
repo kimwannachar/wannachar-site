@@ -258,6 +258,18 @@ SUBSCRIBE_URL = (f"mailto:{EMAIL}?subject="
 # Visitor stats (GoatCounter, no cookies). Account code: kimwannachar.
 ANALYTICS = ('<script data-goatcounter="https://kimwannachar.goatcounter.com/count" '
              'async src="//gc.zgo.at/count.js"></script>')
+# Shows GoatCounter's view count wherever an element has data-views="<path>".
+# Needs "Allow adding visitor counts on your website" in GoatCounter settings;
+# if it is off (or the page has no views yet) the element stays hidden.
+VIEWS_SCRIPT = """<script>
+document.querySelectorAll('[data-views]').forEach(function(el){
+  var path = el.dataset.views || location.pathname;
+  fetch('https://kimwannachar.goatcounter.com/counter/' + encodeURIComponent(path) + '.json')
+    .then(function(r){ return r.ok ? r.json() : null })
+    .then(function(d){ if(d && d.count){ el.querySelector('[data-n]').textContent = d.count; el.hidden = false } })
+    .catch(function(){});
+});
+</script>"""
 CONTENT_START = "<!-- CONTENT:START -->"
 CONTENT_END = "<!-- CONTENT:END -->"
 
@@ -427,7 +439,7 @@ def render_article_page(meta, content_html, extras_html=""):
     <div class="a-head">
       <span class="{tag_class}">{esc(meta["tag"])}</span>
       <h1>{esc(meta["title"])}</h1>
-      <div class="a-meta">{meta["date_th"]}{read_label(meta)}</div>
+      <div class="a-meta">{meta["date_th"]}{read_label(meta)}<span data-views="/articles/{meta["slug"]}/" hidden> · ผู้อ่าน <span data-n></span> คน</span></div>
     </div>
     <div class="content">
 {CONTENT_START}
@@ -442,6 +454,7 @@ def render_article_page(meta, content_html, extras_html=""):
 
 {SITE_FOOTER}
 {COPY_SCRIPT if extras_html else ""}
+{VIEWS_SCRIPT}
 {ANALYTICS}
 </body>
 </html>

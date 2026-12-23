@@ -108,7 +108,7 @@
     <div class="a-head">
       <span class="a-tag life">ชีวิต</span>
       <h1>read out LOUD!</h1>
-      <div class="a-meta">มี.ค. 2023 · อ่าน 1 นาที</div>
+      <div class="a-meta">มี.ค. 2023 · อ่าน 1 นาที<span data-views="/articles/read-out-loud/" hidden> · ผู้อ่าน <span data-n></span> คน</span></div>
     </div>
     <div class="content">
 <!-- CONTENT:START -->
@@ -161,6 +161,15 @@ document.querySelectorAll('[data-copy]').forEach(function(b){
     if(navigator.clipboard){navigator.clipboard.writeText(b.dataset.copy).then(done)}
     else{window.prompt('คัดลอกลิงก์นี้',b.dataset.copy)}
   });
+});
+</script>
+<script>
+document.querySelectorAll('[data-views]').forEach(function(el){
+  var path = el.dataset.views || location.pathname;
+  fetch('https://kimwannachar.goatcounter.com/counter/' + encodeURIComponent(path) + '.json')
+    .then(function(r){ return r.ok ? r.json() : null })
+    .then(function(d){ if(d && d.count){ el.querySelector('[data-n]').textContent = d.count; el.hidden = false } })
+    .catch(function(){});
 });
 </script>
 <script data-goatcounter="https://kimwannachar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
