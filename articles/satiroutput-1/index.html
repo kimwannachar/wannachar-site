@@ -39,6 +39,7 @@
   .a-tag{font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
     color:var(--navy-soft)}
   .a-tag.mind{color:#B0728C}
+  .a-tag.life{color:#4F7A5E}
   h1{font-family:'Trirong',serif;font-size:clamp(1.6rem,4.4vw,2.3rem);line-height:1.55;
     font-weight:400;color:var(--navy-deep);margin:12px 0 14px}
   .a-meta{font-family:'Trirong',serif;font-style:italic;font-size:.9rem;color:var(--navy-soft)}
@@ -69,8 +70,26 @@
   .a-journal-mark{color:#B8955A;letter-spacing:.3em;white-space:nowrap;padding-top:2px}
   .a-journal b{color:var(--navy-deep);font-weight:500}
   .a-journal a{color:var(--navy-deep);text-decoration:underline;text-decoration-color:#B8955A;text-underline-offset:3px}
+  .a-end{margin-top:40px;font-size:.95rem;color:var(--navy-soft);line-height:1.8}
+  .a-end p{margin:0 0 14px}
+  .a-end a,.a-end button{color:var(--navy-deep);text-decoration:underline;
+    text-decoration-color:var(--pink-deep);text-underline-offset:3px}
+  .a-end button{font:inherit;background:none;border:0;padding:0;cursor:pointer}
+  .a-label{font-family:'Trirong',serif;font-style:italic;color:var(--navy-soft);margin-right:6px}
+  .a-share a,.a-share button{margin:0 4px}
+  .a-author{display:flex;gap:16px;align-items:flex-start;margin-top:36px;padding-top:24px;
+    border-top:1px solid var(--line)}
+  .a-author img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
+  .a-author b{color:var(--navy-deep);font-weight:500}
+  .a-next{margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+  .a-next ul{list-style:none;margin:6px 0 0;padding:0}
+  .a-next li{margin:6px 0}
+  .a-next a{text-decoration:none;font-family:'Trirong',serif;font-size:1.05rem}
+  .a-next a:hover{text-decoration:underline;text-decoration-color:var(--pink-deep)}
+  .a-next small{color:var(--navy-soft);margin-left:6px}
   footer{border-top:1px solid var(--line);padding:36px 0;background:var(--navy-deep);color:#EFE6EA}
   .foot-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.85rem}
+  .foot-links{display:flex;gap:18px;flex-wrap:wrap}
   .foot-inner a{color:#EFE6EA;text-decoration:none}
   .foot-inner a:hover{text-decoration:underline;color:var(--pink)}
 </style>
@@ -80,7 +99,7 @@
 <nav>
   <div class="wrap nav-inner">
     <a class="logo" href="/">Kim <span>Wannachar</span></a>
-    <a class="back" href="/#articles">← บทความทั้งหมด</a>
+    <a class="back" href="/articles/">← บทความทั้งหมด</a>
   </div>
 </nav>
 
@@ -92,11 +111,29 @@
       <div class="a-meta">พ.ย. 2021</div>
     </div>
     <div class="content">
+<!-- CONTENT:START -->
 <hr><p>สวัสดีค่ะ กิมมีโอกาสได้ไปเรียนซาเทียร์มา 3 วัน ซึ่งเป็นคอร์สที่ลงเรียนไว้ตั้งแต่ก่อนโควิด และเลื่อนหลบรอโควิดซามาเรื่อยๆ ค่ะ จนในที่สุดก็ได้เรียนแล้ว ดีใจ และตั้งใจว่าจะทำ output ออกมาให้ได้มากที่สุด เท่าที่กิมจะจับมาได้ค่ะ</p><p>ใน satirOUTPUT#1 กิมอยากจะมาแชร์สิ่งที่ชอบที่สุด นั่น คือ อาหารใจค่ะ</p><p>เราทุกคนทราบกันแล้วว่า ร่างกายมีอาหาร 5 หมู่ ประกอบไปด้วย โปรตีน, คาร์โบไฮเดรต, เกลือแร่, วิตามิน, ไขมัน เพื่อให้ร่างกายได้ใช้เป็นพลังงาน เจริญเติบโต ซ่อมแซมส่วนที่สึกหรอ รวมไปถึงเพิ่มภูมิคุ้มกันให้ร่างกายแข็งแรง</p><figure><img src="img-1.jpeg" alt=""><figcaption>เครดิตรูปภาพ <a href="https://www.thaihealth.or.th/Content/29859-%E0%B8%81%E0%B8%B4%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%9A%205%20%E0%B8%AB%E0%B8%A1%E0%B8%B9%E0%B9%88%20%E0%B8%95%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%A5%E0%B8%A1%E0%B8%AB%E0%B8%99%E0%B8%B2%E0%B8%A7%20%E0%B8%A3%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A2%E0%B8%AD%E0%B8%B8%E0%B9%88%E0%B8%99.html">https://www.thaihealth.or.th</a></figcaption></figure><p>ในส่วนของจิตใจ ซาเทียร์ ได้อธิบายไว้ว่า จิตใจก็ต้องการอาหารใจ ซึ่งประกอบไปด้วยอาหารใจ 10 หมู่ เหมือนกันทุกๆ คน ไม่ว่าจะเป็นเด็ก ผู้ใหญ่ เพศใด ชนชาติใด ก็จำเป็นต้องได้รับอาหารใจ เพื่อให้จิตใจสงบสุขมีความสุข</p><figure><img src="img-2.png" alt=""></figure><p>อาหารใจ~ความต้องการที่แท้จริง~ความปรารถนา (Yearnings / Needs) ได้แก่</p><ol><li>ความรัก</li><li>การยอมรับ</li><li>ความเป็นอิสระ</li><li>ความชื่นชม</li><li>ความรู้สึกมีคุณค่า</li><li>ความรู้สึกเป็นพวกเดียวกัน</li><li>ความมั่นคงปลอดภัย</li><li>ความสัมพันธ์เชื่อมโยง (ทางใจ)</li><li>ความใกล้ชิด</li><li>ความสงบสันติ</li></ol><blockquote>มาถึงตรงนี้ อยากให้เพื่อนๆ สังเกตุกันดูค่ะ ว่า มีอาหารใจหมู่ไหนบ้างนะ ที่ตัวเราเองสามารถให้กับตัวเองได้เลย ไม่ต้องรอจากคนอื่นค่ะ</blockquote><p>เราให้ความรักกันตัวเองได้ไหม? <br>เราให้การยอมรับกับตัวเองได้ไหม?<br>เราให้ความเป็นอิสระกับตัวเองได้ไหม?<br>เราให้ความชื่นชมกับตัวเองได้ไหม?<br>เราให้ความรู้สึกมีคุณค่ากับตัวเองได้ไหม?<br>เราให้ความรู้สึกมั่นคงปลอดภัยกับตัวเองได้ไหม?<br>เราให้ความสงบสันติกับตัวเองได้ไหม?</p><p>ซึ่งถ้ามีหมู่ไหนที่เราให้กับตัวเองได้ เติมให้ตัวเองได้ น่าจะดีเลยนะคะ</p><p><strong><em>ก่อนจบ ขอปิดบทความด้วย พุทธดำรัส “สุข เสมอด้วยความสงบไม่มี” สาธุค่ะ</em></strong></p><p>ต้องขอกราบขอบพระคุณอาจารย์ที่สอนซาเทียร์ทั้งสองท่านไว้ ณ ที่นี้ด้วยค่ะศาสตราจารย์เกียรติคุณแพทย์หญิง นงพงา ลิ้มสุวรรณ (อาจารย์แม่นง)<br>และวิทยากร ศิริวรรณ ทวีวัฒนปรีชา (อาจารย์พี่น้อง)</p>
+<!-- CONTENT:END -->
     </div>
     <div class="a-foot">
       บทความนี้เผยแพร่ครั้งแรกบน <a href="https://medium.com/@kimwannachar./satirOUTPUT-1---------d2d60be4bdc" target="_blank" rel="noopener">Medium</a>
     </div>
+    <section class="a-end" aria-label="หลังอ่านจบ">
+      <p>ถ้าเรื่องนี้ตรงกับประสบการณ์ของคุณ หรือคุณเห็นต่าง <a href="mailto:kimwannachar@gmail.com?subject=%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%20satirOUTPUT%231%20%E0%B8%AD%E0%B8%B2%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B9%83%E0%B8%88">ตอบกลับทางอีเมล</a>ได้เลยค่ะ ฉันอ่านทุกฉบับ</p>
+      <p class="a-share"><span class="a-label">แชร์</span><a href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.wannachar.com%2Farticles%2Fsatiroutput-1%2F" target="_blank" rel="noopener">LINE</a> · <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.wannachar.com%2Farticles%2Fsatiroutput-1%2F" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.threads.net/intent/post?text=satirOUTPUT%231%20%E0%B8%AD%E0%B8%B2%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B9%83%E0%B8%88%20https%3A%2F%2Fwww.wannachar.com%2Farticles%2Fsatiroutput-1%2F" target="_blank" rel="noopener">Threads</a> · <button type="button" data-copy="https://www.wannachar.com/articles/satiroutput-1/">คัดลอกลิงก์</button></p>
+      <div class="a-author">
+        <img src="/kim-avatar.png" alt="" width="56" height="56" loading="lazy">
+        <p><b>วรรณชา</b> IT Platform Lead ที่ทำระบบมากว่า 20 ปี เขียนเรื่องระบบ คน และชีวิต<br>
+        <a href="mailto:kimwannachar@gmail.com?subject=%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%88%E0%B8%94%E0%B8%AB%E0%B8%A1%E0%B8%B2%E0%B8%A2%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%A7%E0%B8%A3%E0%B8%A3%E0%B8%93%E0%B8%8A%E0%B8%B2&amp;body=%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%9A%E0%B8%97%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%AD%E0%B8%B5%E0%B9%80%E0%B8%A1%E0%B8%A5%E0%B8%84%E0%B9%88%E0%B8%B0/%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A">รับบทความใหม่ทางอีเมล</a> · <a href="https://www.threads.com/@kimwannachar?hl=th" target="_blank" rel="noopener">Threads</a> · <a href="https://www.linkedin.com/in/kimwannachar/" target="_blank" rel="noopener">LinkedIn</a> · <a href="/feed.xml">RSS</a></p>
+      </div>
+    <div class="a-next">
+      <span class="a-label">อ่านต่อ</span>
+      <ul>
+        <li><a href="/articles/12-1/">หนังสือ#12 นิสัยเปลี่ยนชีวิตใน 1 ปี</a></li>
+        <li><a href="/articles/disneyland/">รีวิวหนังสือ ‘Disneyland ทำอะไรทำไมใครๆ ก็หลงรัก’</a></li>
+      </ul>
+    </div>
+    </section>
     <aside class="a-journal">
       <span class="a-journal-mark">☼ ☾</span>
       <div><b>Morning &amp; Night</b> — สมุดบันทึกวันละสองบรรทัด ที่ฉันทำขึ้นเพื่อให้คุณเห็น ‘คุณ’ ชัดขึ้น <a href="/journal/">ดูข้างในเล่ม →</a></div>
@@ -106,10 +143,25 @@
 
 <footer>
   <div class="wrap foot-inner">
-    <span>© 2026 Kim Wannachar</span>
-    <a href="/">wannachar.com</a>
+    <div class="foot-links">
+      <a href="https://medium.com/@kimwannachar." target="_blank" rel="noopener">Medium</a>
+      <a href="https://www.facebook.com/wannachar.sujindawat" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.threads.com/@kimwannachar?hl=th" target="_blank" rel="noopener">Threads</a>
+      <a href="https://www.linkedin.com/in/kimwannachar/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:kimwannachar@gmail.com">Email</a>
+      <a href="/feed.xml">RSS</a>
+    </div>
+    <a href="/">© 2026 Kim Wannachar · wannachar.com</a>
   </div>
 </footer>
-
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var done=function(){b.textContent='คัดลอกแล้ว';setTimeout(function(){b.textContent='คัดลอกลิงก์'},2000)};
+    if(navigator.clipboard){navigator.clipboard.writeText(b.dataset.copy).then(done)}
+    else{window.prompt('คัดลอกลิงก์นี้',b.dataset.copy)}
+  });
+});
+</script>
 </body>
 </html>

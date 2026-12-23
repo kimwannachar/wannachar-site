@@ -39,6 +39,7 @@
   .a-tag{font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
     color:var(--navy-soft)}
   .a-tag.mind{color:#B0728C}
+  .a-tag.life{color:#4F7A5E}
   h1{font-family:'Trirong',serif;font-size:clamp(1.6rem,4.4vw,2.3rem);line-height:1.55;
     font-weight:400;color:var(--navy-deep);margin:12px 0 14px}
   .a-meta{font-family:'Trirong',serif;font-style:italic;font-size:.9rem;color:var(--navy-soft)}
@@ -69,8 +70,26 @@
   .a-journal-mark{color:#B8955A;letter-spacing:.3em;white-space:nowrap;padding-top:2px}
   .a-journal b{color:var(--navy-deep);font-weight:500}
   .a-journal a{color:var(--navy-deep);text-decoration:underline;text-decoration-color:#B8955A;text-underline-offset:3px}
+  .a-end{margin-top:40px;font-size:.95rem;color:var(--navy-soft);line-height:1.8}
+  .a-end p{margin:0 0 14px}
+  .a-end a,.a-end button{color:var(--navy-deep);text-decoration:underline;
+    text-decoration-color:var(--pink-deep);text-underline-offset:3px}
+  .a-end button{font:inherit;background:none;border:0;padding:0;cursor:pointer}
+  .a-label{font-family:'Trirong',serif;font-style:italic;color:var(--navy-soft);margin-right:6px}
+  .a-share a,.a-share button{margin:0 4px}
+  .a-author{display:flex;gap:16px;align-items:flex-start;margin-top:36px;padding-top:24px;
+    border-top:1px solid var(--line)}
+  .a-author img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
+  .a-author b{color:var(--navy-deep);font-weight:500}
+  .a-next{margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+  .a-next ul{list-style:none;margin:6px 0 0;padding:0}
+  .a-next li{margin:6px 0}
+  .a-next a{text-decoration:none;font-family:'Trirong',serif;font-size:1.05rem}
+  .a-next a:hover{text-decoration:underline;text-decoration-color:var(--pink-deep)}
+  .a-next small{color:var(--navy-soft);margin-left:6px}
   footer{border-top:1px solid var(--line);padding:36px 0;background:var(--navy-deep);color:#EFE6EA}
   .foot-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.85rem}
+  .foot-links{display:flex;gap:18px;flex-wrap:wrap}
   .foot-inner a{color:#EFE6EA;text-decoration:none}
   .foot-inner a:hover{text-decoration:underline;color:var(--pink)}
 </style>
@@ -80,7 +99,7 @@
 <nav>
   <div class="wrap nav-inner">
     <a class="logo" href="/">Kim <span>Wannachar</span></a>
-    <a class="back" href="/#articles">← บทความทั้งหมด</a>
+    <a class="back" href="/articles/">← บทความทั้งหมด</a>
   </div>
 </nav>
 
@@ -92,11 +111,29 @@
       <div class="a-meta">ต.ค. 2022</div>
     </div>
     <div class="content">
+<!-- CONTENT:START -->
 <hr><figure><img src="img-1.png" alt=""><figcaption>Take a photo by Wannachar Sujindawat</figcaption></figure><h4>บทที่ 1 ทำไมการสร้างความเปลี่ยนแปลงครั้งใหญ่จึงล้มเหลว</h4><p><strong><em>- เกิดจากความผิดพลาด 8 อย่าง -</em></strong></p><p><strong>#1 ปล่อยให้เกิดความชะล่าใจมากเกินไป </strong><br>ผู้บริหารประเมินความสามารถในการผลักดันสูงเกินไป และประเมินความยากในการดึงพนักงานออกจากเขตความสบายใจต่ำเกินไป</p><p><strong>#2 ไม่สามารถสร้างทีมขับเคลื่อนที่มีอำนาจมากพอ</strong><br>การสร้างทีมขับเคลื่อนที่ไม่มีอำนาจมากพอ จะไม่สามารถฝ่าฝันต้านทานแรงต่อต้านได้ ซึ่งทีมขับเคลื่อนที่มีอำนาจจะต้องประกอบไปด้วย ประธานบริษัท, หัวหน้าฝ่าย, หัวหน้าแผนก และพนักงานจำนวนหนึ่ง ที่พร้อมอุทิศตนให้กับการเปลี่ยนแปลง โดยทีมที่ประกอบไปด้วยคนเหล่านี้จะมีอำนาจในองค์กร ทั้งในด้านตำแหน่ง, ความเชี่ยญชาญ, การเข้าถึงข้อมูล, ชื่อเสียง, ความสัมพันธ์ และความเป็นผู้นำ</p><p><strong>#3 ประเมินพลังของวิสัยทัศน์ต่ำเกินไป</strong><br>วิสัยทัศน์ที่สมเหตุสมผลสำคัญมาก เพราะวิสัยทัศน์ช่วยกระตุ้นให้คนจำนวนมากลงมือทำ และเดินหน้าไปในทิศทางเดียวกัน ช่วยไม่ให้สับสน ช่วยให้สอดคล้อง ช่วยกำกับการตัดสินใจ</p><p><strong>#4 สื่อสารวิสัยทัศน์น้อยกว่าที่ควร 10 เท่า (ไม่ก็ 100 เท่าหรือแม้กระทั่ง 1,000 เท่า)</strong><br>ถ้าไม่มีการสื่อสารที่น่าเชื่อถือ องค์กรจะไม่มีทางโน้มน้าวให้พนักงานร่วมมือได้เลย ซึ่งการสื่อสารนั้นมีในรูปแบบคำพูด และการกระทำ โดยการกระทำมักทรงพลังมากกว่า <em>ตัวอย่างอุปสรรคสำคัญ</em> <em>คือ บุคคลสำคัญในองค์กรแสดงการกระทำสวนทางกับคำพูด</em></p><p><strong>#5 ปล่อยให้อุปสรรคเข้ามาขัดขวางวิสัยทัศน์ใหม่</strong><br>แม้ว่าพนักงานจะยอมรับวิสัยทัศน์ใหม่ แต่อาจจะมีอุปสรรคเกิดขึ้นได้ ซึ่งอาจจะเป็นแค่สิ่งที่เกิดขึ้นแค่ในความคิดของพนักงานเอง ถ้าเป็นแบบนี้ความท้าทาย คือ ต้องโน้มน้าวให้พนักงานเชื่อว่าอุปสรรคไม่ได้เกิดขึ้นจริง แต่ถ้าหากอุปสรรคนั้นไม่ใช่แค่ความคิดในหัว แต่เป็นอุปสรรคของจริง ผู้บริหารก็ต้องเผชิญหน้าจัดการกำจัดอุปสรรคนั้นออกไป</p><p><strong>#6 ไม่ยอมสร้างชัยชนะระยะสั้น</strong><br>หากไม่มีชัยชนะระยะสั้น พนักงานจำนวนมากจะถอดใจ หรือไม่ก็ต่อต้านการเปลี่ยนแปลง การสร้างชัยชนะระยะสั้น คือ แรงกดดันที่เป็นประโยชน์ และมีความสำคัญต่อกระบวนการเปลี่ยนแปลง อีกทั้งยังช่วยลดความชะล่าใจ รวมถึงช่วยกระตุ้นให้เกิดความคิดวิเคราะห์เข้าใจว่าวิสัยทัศน์แห่งการเปลี่ยนแปลงนั้นสมเหตุสมผลจริง</p><p><strong>#7 ประกาศชัยชนะเร็วเกินไป</strong><br>ตราบใดที่การเปลี่ยนแปลงยังไม่ฝังรากลึกลงในวัฒนธรรมองค์กร (อาจต้องใช้เวลา 3–10 ปี) แนวทางใหม่ๆ ก็ยังคงเปราะบางและเสี่ยงที่จะเลือนหายไปได้ตลอดเวลา และเมื่อมีการฉลองชัยชนะ สุดท้ายพลังอันน่าเกรงขามของธรรมเนียมปฎิบัติแบบดั้งเดิมจะกลับคืนมา</p><p><strong>#8 ไม่ปลูกฝังการเปลี่ยนแปลงลงในวัฒนธรรมองค์กร</strong><br>มี 2 ปัจจัยในการปลูกฝังการเปลี่ยนแปลงลงในองค์กร คือ <br>1) พยายามแสดงให้พนักงานเห็นว่า พฤติกรรมและทัศนคติบางอย่างจะช่วยในการปรับปรุงผลการปฏิบัติงานได้อย่างไร ไม่ให้พนักงานคิดเชื่อมโยงกันไปเอง<br>2) ทุ่มเทไปกับการทำให้ผู้บริหารรุ่นใหม่ๆ ซึมซับแนวทางใหม่ๆ</p>
+<!-- CONTENT:END -->
     </div>
     <div class="a-foot">
       บทความนี้เผยแพร่ครั้งแรกบน <a href="https://medium.com/@kimwannachar./read--LEADING-CHANGE---1-12--990ee6ed4fd4" target="_blank" rel="noopener">Medium</a>
     </div>
+    <section class="a-end" aria-label="หลังอ่านจบ">
+      <p>ถ้าเรื่องนี้ตรงกับประสบการณ์ของคุณ หรือคุณเห็นต่าง <a href="mailto:kimwannachar@gmail.com?subject=%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%20read%20%E2%80%9CLEADING%20CHANGE%E2%80%9D%20%5B1/12%5D">ตอบกลับทางอีเมล</a>ได้เลยค่ะ ฉันอ่านทุกฉบับ</p>
+      <p class="a-share"><span class="a-label">แชร์</span><a href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.wannachar.com%2Farticles%2Fread-leading-change-1-12%2F" target="_blank" rel="noopener">LINE</a> · <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.wannachar.com%2Farticles%2Fread-leading-change-1-12%2F" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.threads.net/intent/post?text=read%20%E2%80%9CLEADING%20CHANGE%E2%80%9D%20%5B1%2F12%5D%20https%3A%2F%2Fwww.wannachar.com%2Farticles%2Fread-leading-change-1-12%2F" target="_blank" rel="noopener">Threads</a> · <button type="button" data-copy="https://www.wannachar.com/articles/read-leading-change-1-12/">คัดลอกลิงก์</button></p>
+      <div class="a-author">
+        <img src="/kim-avatar.png" alt="" width="56" height="56" loading="lazy">
+        <p><b>วรรณชา</b> IT Platform Lead ที่ทำระบบมากว่า 20 ปี เขียนเรื่องระบบ คน และชีวิต<br>
+        <a href="mailto:kimwannachar@gmail.com?subject=%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%88%E0%B8%94%E0%B8%AB%E0%B8%A1%E0%B8%B2%E0%B8%A2%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%A7%E0%B8%A3%E0%B8%A3%E0%B8%93%E0%B8%8A%E0%B8%B2&amp;body=%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%9A%E0%B8%97%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%AD%E0%B8%B5%E0%B9%80%E0%B8%A1%E0%B8%A5%E0%B8%84%E0%B9%88%E0%B8%B0/%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A">รับบทความใหม่ทางอีเมล</a> · <a href="https://www.threads.com/@kimwannachar?hl=th" target="_blank" rel="noopener">Threads</a> · <a href="https://www.linkedin.com/in/kimwannachar/" target="_blank" rel="noopener">LinkedIn</a> · <a href="/feed.xml">RSS</a></p>
+      </div>
+    <div class="a-next">
+      <span class="a-label">อ่านต่อ</span>
+      <ul>
+        <li><a href="/articles/read-leading-change-2-12/">read “LEADING CHANGE” [2/12]</a><small>ตอนถัดไป</small></li>
+        <li><a href="/articles/training-smart-feedback-for-building-people-capacity/">Training “Smart Feedback for Building People Capacity”</a></li>
+      </ul>
+    </div>
+    </section>
     <aside class="a-journal">
       <span class="a-journal-mark">☼ ☾</span>
       <div><b>Morning &amp; Night</b> — สมุดบันทึกวันละสองบรรทัด ที่ฉันทำขึ้นเพื่อให้คุณเห็น ‘คุณ’ ชัดขึ้น <a href="/journal/">ดูข้างในเล่ม →</a></div>
@@ -106,10 +143,25 @@
 
 <footer>
   <div class="wrap foot-inner">
-    <span>© 2026 Kim Wannachar</span>
-    <a href="/">wannachar.com</a>
+    <div class="foot-links">
+      <a href="https://medium.com/@kimwannachar." target="_blank" rel="noopener">Medium</a>
+      <a href="https://www.facebook.com/wannachar.sujindawat" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.threads.com/@kimwannachar?hl=th" target="_blank" rel="noopener">Threads</a>
+      <a href="https://www.linkedin.com/in/kimwannachar/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:kimwannachar@gmail.com">Email</a>
+      <a href="/feed.xml">RSS</a>
+    </div>
+    <a href="/">© 2026 Kim Wannachar · wannachar.com</a>
   </div>
 </footer>
-
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var done=function(){b.textContent='คัดลอกแล้ว';setTimeout(function(){b.textContent='คัดลอกลิงก์'},2000)};
+    if(navigator.clipboard){navigator.clipboard.writeText(b.dataset.copy).then(done)}
+    else{window.prompt('คัดลอกลิงก์นี้',b.dataset.copy)}
+  });
+});
+</script>
 </body>
 </html>

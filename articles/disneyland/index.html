@@ -39,6 +39,7 @@
   .a-tag{font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
     color:var(--navy-soft)}
   .a-tag.mind{color:#B0728C}
+  .a-tag.life{color:#4F7A5E}
   h1{font-family:'Trirong',serif;font-size:clamp(1.6rem,4.4vw,2.3rem);line-height:1.55;
     font-weight:400;color:var(--navy-deep);margin:12px 0 14px}
   .a-meta{font-family:'Trirong',serif;font-style:italic;font-size:.9rem;color:var(--navy-soft)}
@@ -69,8 +70,26 @@
   .a-journal-mark{color:#B8955A;letter-spacing:.3em;white-space:nowrap;padding-top:2px}
   .a-journal b{color:var(--navy-deep);font-weight:500}
   .a-journal a{color:var(--navy-deep);text-decoration:underline;text-decoration-color:#B8955A;text-underline-offset:3px}
+  .a-end{margin-top:40px;font-size:.95rem;color:var(--navy-soft);line-height:1.8}
+  .a-end p{margin:0 0 14px}
+  .a-end a,.a-end button{color:var(--navy-deep);text-decoration:underline;
+    text-decoration-color:var(--pink-deep);text-underline-offset:3px}
+  .a-end button{font:inherit;background:none;border:0;padding:0;cursor:pointer}
+  .a-label{font-family:'Trirong',serif;font-style:italic;color:var(--navy-soft);margin-right:6px}
+  .a-share a,.a-share button{margin:0 4px}
+  .a-author{display:flex;gap:16px;align-items:flex-start;margin-top:36px;padding-top:24px;
+    border-top:1px solid var(--line)}
+  .a-author img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
+  .a-author b{color:var(--navy-deep);font-weight:500}
+  .a-next{margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+  .a-next ul{list-style:none;margin:6px 0 0;padding:0}
+  .a-next li{margin:6px 0}
+  .a-next a{text-decoration:none;font-family:'Trirong',serif;font-size:1.05rem}
+  .a-next a:hover{text-decoration:underline;text-decoration-color:var(--pink-deep)}
+  .a-next small{color:var(--navy-soft);margin-left:6px}
   footer{border-top:1px solid var(--line);padding:36px 0;background:var(--navy-deep);color:#EFE6EA}
   .foot-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.85rem}
+  .foot-links{display:flex;gap:18px;flex-wrap:wrap}
   .foot-inner a{color:#EFE6EA;text-decoration:none}
   .foot-inner a:hover{text-decoration:underline;color:var(--pink)}
 </style>
@@ -80,7 +99,7 @@
 <nav>
   <div class="wrap nav-inner">
     <a class="logo" href="/">Kim <span>Wannachar</span></a>
-    <a class="back" href="/#articles">← บทความทั้งหมด</a>
+    <a class="back" href="/articles/">← บทความทั้งหมด</a>
   </div>
 </nav>
 
@@ -92,11 +111,29 @@
       <div class="a-meta">มี.ค. 2022</div>
     </div>
     <div class="content">
+<!-- CONTENT:START -->
 <hr><figure><img src="img-1.jpeg" alt=""></figure><p>สวัสดีค่ะ ต้องขอเล่าก่อนว่า ตอนที่กิมหยิบหนังสือเล่มนี้ขึ้นมาจากชั้นที่ร้านหนังสือมาเก็บเข้ากองดอง คือ คิดว่าจะเป็นแนว Marketing แต่พอหยิบมาอ่าน เอ๊ะ เป็นแนวพัฒนาตัวเองนี่นา ซึ่งผู้เขียนได้นำประสบการณ์การทำงาน รวมถึงแนวคิดต่างๆ ในการทำงานที่มีการสอนหรือส่งต่อให้กับพนักงานในดิสนีย์แลนด์ค่ะ และพอได้อ่านไปไม่กี่หน้าก็เกิดความวางไม่ลงค่ะ</p><p>กิมเลยอยากขอแนะนำคนที่กำลังเจอชีวิตบันเทิงหรือเพลียอยู่กับข้อจำกัดในการใช้ชีวิตไม่ว่าจะเรื่องอะไร แล้วอยากได้หนังสือที่อ่านแล้วได้มุมมองดีๆ ให้กับตัวเองเพิ่มเติม ก็เล่มนี้เลยค่ะ ได้!</p><p>โดยเนื้อหาในหนังสือ จะยิบย่อยแบ่งออกเป็น 50 Magic สั้นๆ Magic ละสองถึงสามหน้าค่ะ อ่านง่ายมากๆ ผู้เขียนเล่าเก่งแทบไม่ต้องรวบรวมสมาธิในการอ่านเลยค่ะ</p><p>กิมขอหยิบยก Magic ที่กิมชอบมาแชร์สักสาม Magic นะคะ (ด้วยกลัวว่ารีวิวจะยาวไป ไม่ใช่แนวกิม)</p><p><strong>Magic 02</strong> <strong>เวลาทุกข์ใจให้ลองคิดว่า ตัวเองเป็นเจ้าหญิงดิสนีย์ดู <br></strong>ผู้เขียนได้เล่าถึง ค่านิยมในปัจจุบันที่มีคนที่มีความต้องการพึ่งพาคนอื่นอย่างแรงกล้ามีปริมาณเพิ่มมากขึ้น ในทางจิตวิทยาจะเรียกคนแบบนี้ว่า คนที่มี “ปมซินเดอเรลล่า (Cinderella Complex)” เช่น คนที่อยากได้รับการปกป้องอยู่เสมอ, ต้องการอยู่กับคนที่ทำให้รู้สึกสบายใจ เป็นต้น แต่ถ้าใครเคยรู้จักซินเดอเรลล่าแล้ว จะรู้กันว่ากว่าที่ซินฯ จะได้เจอเจ้าชายเนี่ย มีวิบากกรรมขนาดไหน และถ้าเราสังเกตุเจ้าหญิงดิสนีย์คนอื่นๆ ดู ก็จะยิ่งเห็นได้ชัดว่า เจ้าหญิงแต่ละคนไม่ใช่คนแบบที่จะต้องการพึ่งพาคนอื่นเลย แล้วผู้เขียนก็ยกจุดเด่นของเจ้าหญิงอีกสองสามคนมาเขียนชัดๆ ให้ภาพลอยมาในหัวเราค่ะ ซึ่งแต่ละอัน คือ อ่านแล้วฮึบ เราก็ไม่ได้แพ้เจ้าหญิงนะ! ฟีลประมาณนี้ค่ะ ฮ่าา ทำให้เรามีการตอกหมุดย้ำลงไปในสิ่งที่เราเชื่ออยู่แล้วค่ะ</p><p><strong>Magic 06 ทำให้คนที่อยู่ใกล้ตัวมีความสุข</strong><br>ผู้เขียนเล่าเคสตัวอย่างที่เกิดขึ้นจริงในดิสนีย์ซึ่งแสดงถึงความที่มีใจรักในงานบริการ โดยไม่ได้มีสอนในตำรา เช่น พนักงานได้นำตุ๊กตาที่วางขายในร้าน มาให้ลูกค้าใช้ปกป้องศีรษะเมื่อเกิดแผ่นดินไหว หรือการที่ลูกค้านำตุ๊กตาเก่าๆ มาให้รักษา พนักงานก็นำไปซักซ่อมแซม แทนที่จะนำตัวใหม่ไปให้ลูกค้าเลย ด้วยเหตุผลที่ว่าต้องการให้ตุ๊กตายังคงเป็นตุ๊กตาตัวเดิมที่ลูกค้ารักผูกพัน เป็นต้น ซึ่งผู้เขียนคิดว่าหลักสำคัญของการให้บริการ คือ “การทำสิ่งที่เหนือความคาดหวังของอีกฝ่าย”</p><p>กิมมักจะชอบเตือนตัวเองอยู่เสมอว่า “ยิ่งสนิทย่ิงต้องเกรงใจ” และพอมาอ่าน Magic นี้ ก็ทำให้ขยายความคิดได้ว่า มันจะดีนะ ถ้าเราได้ทำให้คนที่อยู่ใกล้ตัวเรามีความสุขเพิ่มขึ้นได้อีก ได้อีก ได้อีก(ภาพทุ่งลาเวนเดอร์มา) ค่ะ</p><p><strong>Magic 42 ตั้งคำถามกับงานที่อยู่ตรงหน้าว่า “ทำไม” 3 ครั้ง</strong><br>เราอาจเคยอ่านความพิเศษเกี่ยวกับการตั้งคำถาม “ทำไม” มากันมากแล้วในหลายปีที่ผ่านมา แต่ใน Magic นี้ กิมขอให้คะแนนผู้เขียน ว่าสามารถเล่าได้ง่าย และน่าลองปรับใช้ค่ะ ผู้เขียนได้เล่าว่า ที่ดิสนีย์ได้ให้ความสำคัญกับหลักฐานหรือมูลความจริง (Evidence) มากค่ะ มีการรวบรวมข้อมูลสถานการณ์ต่างๆ มาใช้วิเคราะห์ปรับปรุง เพื่อส่งมอบความสุขให้กับเกสต์ (เกสต์ คือ คำที่ดิสนีย์ใช้เรียกลูกค้า) ซึ่งการค้นหาปัญหาของตัวเองและนำมาแก้ไขอยู่เสมอเป็นทักษะที่สำคัญอย่างมากในการทำงาน และการฝึกฝนทักษะนี้ จะต้องมีนิสัยฝึกพิจารณาสิ่งต่างๆให้ลึกซึ้ง โดยผู้เขียนได้อ้างอิงจากบริษัทโตโยต้า ว่ามีวิธีวิเคราะห์ปัญหาที่เรียกว่า “Why Why Analysis” โดยการตั้งคำถาม “ทำไม” ต่อสถานการณ์ที่เกิดขึ้น ไปเรื่อยๆ ให้ได้ 3ครั้ง (สามารถปรับเป็น 5 ครั้งได้ ถ้าเราต้องการความลึกในปัญหา) อาจเริ่มต้นตั้งคำถามกับงานที่เราทำอยู่ทุกวันค่ะ เพื่อได้เข้าใจถึงงานที่เราทำอย่างลึกซึ้ง และเกิดประสิทธิภาพของการทำงานเพิ่มขึ้นค่ะ</p><p>ขอบคุณที่อ่านรีวิวของกิมจนจบค่ะ ขอให้ทุกคนสนุกกับการอ่านค่ะ</p>
+<!-- CONTENT:END -->
     </div>
     <div class="a-foot">
       บทความนี้เผยแพร่ครั้งแรกบน <a href="https://medium.com/@kimwannachar./--------------Disneyland--------------------------14e7047b9ef0" target="_blank" rel="noopener">Medium</a>
     </div>
+    <section class="a-end" aria-label="หลังอ่านจบ">
+      <p>ถ้าเรื่องนี้ตรงกับประสบการณ์ของคุณ หรือคุณเห็นต่าง <a href="mailto:kimwannachar@gmail.com?subject=%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%20%E0%B8%A3%E0%B8%B5%E0%B8%A7%E0%B8%B4%E0%B8%A7%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD%20%E2%80%98Disneyland%20%E0%B8%97%E0%B8%B3%E0%B8%AD%E0%B8%B0%E0%B9%84%E0%B8%A3%E0%B8%97%E0%B8%B3%E0%B9%84%E0%B8%A1%E0%B9%83%E0%B8%84%E0%B8%A3%E0%B9%86%20%E0%B8%81%E0%B9%87%E0%B8%AB%E0%B8%A5%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%E2%80%99">ตอบกลับทางอีเมล</a>ได้เลยค่ะ ฉันอ่านทุกฉบับ</p>
+      <p class="a-share"><span class="a-label">แชร์</span><a href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.wannachar.com%2Farticles%2Fdisneyland%2F" target="_blank" rel="noopener">LINE</a> · <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.wannachar.com%2Farticles%2Fdisneyland%2F" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.threads.net/intent/post?text=%E0%B8%A3%E0%B8%B5%E0%B8%A7%E0%B8%B4%E0%B8%A7%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD%20%E2%80%98Disneyland%20%E0%B8%97%E0%B8%B3%E0%B8%AD%E0%B8%B0%E0%B9%84%E0%B8%A3%E0%B8%97%E0%B8%B3%E0%B9%84%E0%B8%A1%E0%B9%83%E0%B8%84%E0%B8%A3%E0%B9%86%20%E0%B8%81%E0%B9%87%E0%B8%AB%E0%B8%A5%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%E2%80%99%20https%3A%2F%2Fwww.wannachar.com%2Farticles%2Fdisneyland%2F" target="_blank" rel="noopener">Threads</a> · <button type="button" data-copy="https://www.wannachar.com/articles/disneyland/">คัดลอกลิงก์</button></p>
+      <div class="a-author">
+        <img src="/kim-avatar.png" alt="" width="56" height="56" loading="lazy">
+        <p><b>วรรณชา</b> IT Platform Lead ที่ทำระบบมากว่า 20 ปี เขียนเรื่องระบบ คน และชีวิต<br>
+        <a href="mailto:kimwannachar@gmail.com?subject=%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%88%E0%B8%94%E0%B8%AB%E0%B8%A1%E0%B8%B2%E0%B8%A2%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%A7%E0%B8%A3%E0%B8%A3%E0%B8%93%E0%B8%8A%E0%B8%B2&amp;body=%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%9A%E0%B8%97%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%AD%E0%B8%B5%E0%B9%80%E0%B8%A1%E0%B8%A5%E0%B8%84%E0%B9%88%E0%B8%B0/%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A">รับบทความใหม่ทางอีเมล</a> · <a href="https://www.threads.com/@kimwannachar?hl=th" target="_blank" rel="noopener">Threads</a> · <a href="https://www.linkedin.com/in/kimwannachar/" target="_blank" rel="noopener">LinkedIn</a> · <a href="/feed.xml">RSS</a></p>
+      </div>
+    <div class="a-next">
+      <span class="a-label">อ่านต่อ</span>
+      <ul>
+        <li><a href="/articles/12-1/">หนังสือ#12 นิสัยเปลี่ยนชีวิตใน 1 ปี</a></li>
+        <li><a href="/articles/satiroutput-1/">satirOUTPUT#1 อาหารใจ</a></li>
+      </ul>
+    </div>
+    </section>
     <aside class="a-journal">
       <span class="a-journal-mark">☼ ☾</span>
       <div><b>Morning &amp; Night</b> — สมุดบันทึกวันละสองบรรทัด ที่ฉันทำขึ้นเพื่อให้คุณเห็น ‘คุณ’ ชัดขึ้น <a href="/journal/">ดูข้างในเล่ม →</a></div>
@@ -106,10 +143,25 @@
 
 <footer>
   <div class="wrap foot-inner">
-    <span>© 2026 Kim Wannachar</span>
-    <a href="/">wannachar.com</a>
+    <div class="foot-links">
+      <a href="https://medium.com/@kimwannachar." target="_blank" rel="noopener">Medium</a>
+      <a href="https://www.facebook.com/wannachar.sujindawat" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.threads.com/@kimwannachar?hl=th" target="_blank" rel="noopener">Threads</a>
+      <a href="https://www.linkedin.com/in/kimwannachar/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:kimwannachar@gmail.com">Email</a>
+      <a href="/feed.xml">RSS</a>
+    </div>
+    <a href="/">© 2026 Kim Wannachar · wannachar.com</a>
   </div>
 </footer>
-
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var done=function(){b.textContent='คัดลอกแล้ว';setTimeout(function(){b.textContent='คัดลอกลิงก์'},2000)};
+    if(navigator.clipboard){navigator.clipboard.writeText(b.dataset.copy).then(done)}
+    else{window.prompt('คัดลอกลิงก์นี้',b.dataset.copy)}
+  });
+});
+</script>
 </body>
 </html>

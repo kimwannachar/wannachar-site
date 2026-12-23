@@ -39,6 +39,7 @@
   .a-tag{font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
     color:var(--navy-soft)}
   .a-tag.mind{color:#B0728C}
+  .a-tag.life{color:#4F7A5E}
   h1{font-family:'Trirong',serif;font-size:clamp(1.6rem,4.4vw,2.3rem);line-height:1.55;
     font-weight:400;color:var(--navy-deep);margin:12px 0 14px}
   .a-meta{font-family:'Trirong',serif;font-style:italic;font-size:.9rem;color:var(--navy-soft)}
@@ -65,8 +66,30 @@
   .a-foot{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);
     font-size:.88rem;color:var(--navy-soft)}
   .a-foot a{color:var(--navy-deep)}
+  .a-journal{display:flex;gap:14px;align-items:flex-start;margin-top:48px;padding:22px 24px;border:1px solid var(--line);background:#fff;font-size:.95rem;color:var(--navy-soft);line-height:1.75}
+  .a-journal-mark{color:#B8955A;letter-spacing:.3em;white-space:nowrap;padding-top:2px}
+  .a-journal b{color:var(--navy-deep);font-weight:500}
+  .a-journal a{color:var(--navy-deep);text-decoration:underline;text-decoration-color:#B8955A;text-underline-offset:3px}
+  .a-end{margin-top:40px;font-size:.95rem;color:var(--navy-soft);line-height:1.8}
+  .a-end p{margin:0 0 14px}
+  .a-end a,.a-end button{color:var(--navy-deep);text-decoration:underline;
+    text-decoration-color:var(--pink-deep);text-underline-offset:3px}
+  .a-end button{font:inherit;background:none;border:0;padding:0;cursor:pointer}
+  .a-label{font-family:'Trirong',serif;font-style:italic;color:var(--navy-soft);margin-right:6px}
+  .a-share a,.a-share button{margin:0 4px}
+  .a-author{display:flex;gap:16px;align-items:flex-start;margin-top:36px;padding-top:24px;
+    border-top:1px solid var(--line)}
+  .a-author img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
+  .a-author b{color:var(--navy-deep);font-weight:500}
+  .a-next{margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+  .a-next ul{list-style:none;margin:6px 0 0;padding:0}
+  .a-next li{margin:6px 0}
+  .a-next a{text-decoration:none;font-family:'Trirong',serif;font-size:1.05rem}
+  .a-next a:hover{text-decoration:underline;text-decoration-color:var(--pink-deep)}
+  .a-next small{color:var(--navy-soft);margin-left:6px}
   footer{border-top:1px solid var(--line);padding:36px 0;background:var(--navy-deep);color:#EFE6EA}
   .foot-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.85rem}
+  .foot-links{display:flex;gap:18px;flex-wrap:wrap}
   .foot-inner a{color:#EFE6EA;text-decoration:none}
   .foot-inner a:hover{text-decoration:underline;color:var(--pink)}
 </style>
@@ -76,7 +99,7 @@
 <nav>
   <div class="wrap nav-inner">
     <a class="logo" href="/">Kim <span>Wannachar</span></a>
-    <a class="back" href="/#articles">← บทความทั้งหมด</a>
+    <a class="back" href="/articles/">← บทความทั้งหมด</a>
   </div>
 </nav>
 
@@ -88,20 +111,54 @@
       <div class="a-meta">ก.พ. 2024</div>
     </div>
     <div class="content">
+<!-- CONTENT:START -->
 <hr><p>ทบทวนพื้นฐานในการทำ user story</p><p>กาลครั้งนึง ในปี 2023 ทีมได้ตกลงกันว่าจะขอใช้ Jira กับ Confluence ด้วยความวุ่นวายก่ายกองและไม่เปิดใจกับ Jira ของกิม จึงให้ทีมได้ทดลองใช้กันเองอย่างเสรี ซึ่งเห็นว่ามีน้องบางคนเคยใช้งานมาอยู่แล้ว ก็คลายใจ ไม่ได้กังวลนัก</p><p>ผลคือ ทีมมี 4 squad และ process การใช้ Jira และ Confluence ก็เสรีชนมากในแต่ละ squad ซึ่งจริงๆ ก็ไม่น่าจะมีปัญหาอะไรในมุมมองของกิม ที่พยายามปล่อยให้ทีมมีอิสระในการทำงาน</p><blockquote>และแล้ว…..<br>เริ่มมีคำถาม จาก new joiner ว่า “พี่กิมคะใครต้องทำ user story กันนะ”<br>….ถือว่าเป็นคำถามดีๆ ค่ะ ที่ทำให้กิมอึ้งไปสักครู่นึง</blockquote><p>ตอนได้ยิน ขอยอมรับว่ากิมตกใจ เอาล่ะสิ นี่ไม่ใช่แค่เรื่อง Jira และ Confluence อีกต่อไป พอเข้าไปคลุกวงในกับน้องๆ ก็พบว่า บาง squad มี BA ทำ user story ให้อย่างดี แต่บาง squad ก็ไม่มีเลย (แต่ทุก squad จำเป็นต้องมีช่วยกันทำเอกสาร API Specification และ design diagram ต่างๆ ไว้ใช้สื่อสารกัน แต่มันไม่พอแล้วล่ะ)</p><p>เริ่มต้น….ตั้งแก๊ง PO (ซึ่งประกอบไปด้วย BU Owner, BA และกิมเองค่ะ) เพื่อทะลายพื้นที่สีเทา (grey area) ว่าใครกันนะที่ต้องเขียน user story ส่งงานลงทีม dev</p><p>จากนั้นก็แต่งตั้ง BU Owner ให้ช่วยเปิด epic ให้ เพราะ BU Owner จะเป็นคนรับ requirement จากบ้านอื่นๆ จากนั้น BA จะไปหยิบ epic มาทำการเปิดการ์ดทำ user story และส่งงานลงทีมต่อไป</p><p>ในกรณีที่เป็นงาน IT improvement ก็จะเป็นหน้าที่ dev team มาเปิด epic ทิ้งไว้ค่ะ</p><figure><img src="img-1.png" alt=""><figcaption>prepared by kimwannachar</figcaption></figure><p>ปรับพื้นฐานด้วยการแชร์ให้ทุกคนในทีมเห็นภาพส่วนประกอบของ user story ให้ตรงกัน ซึ่งกิมก็เล่าในส่ิงที่ทุกคนรู้อยู่แล้ว และก็ย้ำให้ทุกคนเห็นภาพให้ชัดเจนค่ะ</p><p>ซึ่งกิมแอบอธิบายการวางโครงให้ทีมทำเหมือนกันทุก squad คือ เราจะใช้ Jira ในการเปิดงานปิดงาน และใช้ Confluence ในการสร้างตำรับตำราต่างๆ เก็บเป็น knowledge กันค่ะ</p><p><strong>และ Jira จะสามารถ linkage ไปที่ Confluence <br>และ Confluence จะสามารถ linkage กลับไปที่ Jira ได้เช่นกัน</strong></p><figure><img src="img-2.png" alt=""><figcaption>prepared by kimwannachar</figcaption></figure><p>จากรูป Ingredient of user story กิมหยิบสิ่งที่คิดว่าสำคัญมาเล่าค่ะ<br><strong>1) Template</strong> <br>มีเล่าให้ทีมฟังสมัยยุคก่อนโควิด ที่ทีมได้ทำ physical card กัน เป็นกระดาษสีขาวแข็งๆ ขนาดเท่าฝ่ามือ, เขียนด้วยปากกา และเขียนอะไรลงไปบ้าง จากนั้นเราก็คุยกันว่า จะหยิบย้ายอะไรไปไว้ใน Jira card บ้าง <strong><em>ซึ่งเราก็ตกลงกันว่า จะคงมีทั้งหมด เว้นแค่ Author ที่มี login default stamp อยู่แล้ว ไม่ต้องใส่ในการ์ด และส่วนของ Estimate ก็มีจุดนับคะแนนใน Jira ให้ได้ใช้อยู่แล้ว ก็ไม่ต้องใส่ลงไปซ้ำซ้อนอีกค่ะ</em></strong></p><p><strong>2) Definition of Done (DoD)</strong> <br>จุดนี้กิมมีขอทีมไปทำการบ้านล่วงหน้าก่อนหน้าที่จะมาเล่าให้ทีมฟัง ซึ่งตอนไปทำการบ้าน ก็มีไปรบกวนขอปรึกษา<a href="https://www.facebook.com/anuchito.nong?mibextid=eQY6cl">พี่หน่องโปรแกรมเมอร์สายลำซิ่ง</a> เทคโค้ชของพวกเรา และพี่เอกทีม transformation เพื่อให้ได้ของแบบไม่ฟุ้งๆ มาเล่าให้ทีมฟังค่ะ <br><strong>พอคุยกับทีม เราก็สรุปแนวทาง DoD ของทีมได้ว่า ของบางชิ้นเราก็เสียดายเวลา อาจจะไม่ต้อง deploy on SIT-ENV เหมือนชิ้นอื่นๆ ก็ได้ และเราสามารถทำได้สุดที่ dev ใน sprint นี้ ก็ได้ด้วย ซึ่งเราก็จะเขียนไว้ที่ Jira card เลยว่า task นี้เราจะ “I know it is successful when …..” ตามตกลงด้วยอะไรค่ะ</strong></p><p><strong>3) Test Acceptance</strong><br>อาจเรียกได้ว่า Success criteria สำหรับของที่ทีมจะ deliver และทีมสามารถช่วยกันทำความเข้าใจ สรุปความเข้าใจ เขียนออกมาร่วมกันได้นะคะ ที่กิมเคยเห็น ก็จะมีการเขียนในรูปแบบ bullet หรืออาจเป็นรูปภาพ UI ก็ยังได้ค่ะ</p><figure><img src="img-3.png" alt=""><figcaption>prepared by kimwannachar</figcaption></figure><p><strong>ปิดจบการเล่าด้วย I~N~V~E~S~T user story guildeline</strong> ที่เราๆ ได้ถ่ายทอดต่อๆ กันมา <br><strong>1.</strong> <strong>Independent</strong> การ์ดแต่ละใบต้องเป็นอิสระในตัวเอง หยิบไปทำได้แบบไม่ผูกติดกับใบอื่น<br><strong>2.</strong> <strong>Negotiable</strong> การ์ดต้องสามารถใช้สื่อสารในทีม และต่อรองกันได้ระหว่าง PO และ Dev <br><strong>3.</strong> <strong>Valuable</strong> มีคุณค่า มี business value<br><strong>4.</strong> <strong>Estimable</strong> ต้องสามารถนำไปใช้ประเมิน sizing ในการ deliver ได้<br><strong>5.</strong> <strong>Small</strong> ต้องเล็กกกกก พอที่จะ deliver ได้ใน 1 sprint<br><strong>6.</strong> <strong>Testable</strong> ต้องสามารถนำไปทดสอบได้ ก็จะ relate กับการ deliver test acceptance ค่ะ</p><p>ขอให้สนุกกับการอ่านนะคะ ขอบคุณค่ะ</p>
+<!-- CONTENT:END -->
     </div>
     <div class="a-foot">
       บทความนี้เผยแพร่ครั้งแรกบน <a href="https://medium.com/@kimwannachar./back-to-basic---user-story-43d408fff642" target="_blank" rel="noopener">Medium</a>
     </div>
+    <section class="a-end" aria-label="หลังอ่านจบ">
+      <p>ถ้าเรื่องนี้ตรงกับประสบการณ์ของคุณ หรือคุณเห็นต่าง <a href="mailto:kimwannachar@gmail.com?subject=%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%20back%20to%20basic%20~%20user%20story">ตอบกลับทางอีเมล</a>ได้เลยค่ะ ฉันอ่านทุกฉบับ</p>
+      <p class="a-share"><span class="a-label">แชร์</span><a href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.wannachar.com%2Farticles%2Fback-to-basic-user-story%2F" target="_blank" rel="noopener">LINE</a> · <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.wannachar.com%2Farticles%2Fback-to-basic-user-story%2F" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.threads.net/intent/post?text=back%20to%20basic%20~%20user%20story%20https%3A%2F%2Fwww.wannachar.com%2Farticles%2Fback-to-basic-user-story%2F" target="_blank" rel="noopener">Threads</a> · <button type="button" data-copy="https://www.wannachar.com/articles/back-to-basic-user-story/">คัดลอกลิงก์</button></p>
+      <div class="a-author">
+        <img src="/kim-avatar.png" alt="" width="56" height="56" loading="lazy">
+        <p><b>วรรณชา</b> IT Platform Lead ที่ทำระบบมากว่า 20 ปี เขียนเรื่องระบบ คน และชีวิต<br>
+        <a href="mailto:kimwannachar@gmail.com?subject=%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%88%E0%B8%94%E0%B8%AB%E0%B8%A1%E0%B8%B2%E0%B8%A2%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%A7%E0%B8%A3%E0%B8%A3%E0%B8%93%E0%B8%8A%E0%B8%B2&amp;body=%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%9A%E0%B8%97%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%AD%E0%B8%B5%E0%B9%80%E0%B8%A1%E0%B8%A5%E0%B8%84%E0%B9%88%E0%B8%B0/%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A">รับบทความใหม่ทางอีเมล</a> · <a href="https://www.threads.com/@kimwannachar?hl=th" target="_blank" rel="noopener">Threads</a> · <a href="https://www.linkedin.com/in/kimwannachar/" target="_blank" rel="noopener">LinkedIn</a> · <a href="/feed.xml">RSS</a></p>
+      </div>
+    <div class="a-next">
+      <span class="a-label">อ่านต่อ</span>
+      <ul>
+        <li><a href="/articles/backend-for-frontend-bff/">Backend for Frontend (BFF)</a></li>
+        <li><a href="/articles/pci-dss/">ว้าวุ่นไปกับ PCI DSS</a></li>
+      </ul>
+    </div>
+    </section>
+
   </article>
 </main>
 
 <footer>
   <div class="wrap foot-inner">
-    <span>© 2026 Kim Wannachar</span>
-    <a href="/">wannachar.com</a>
+    <div class="foot-links">
+      <a href="https://medium.com/@kimwannachar." target="_blank" rel="noopener">Medium</a>
+      <a href="https://www.facebook.com/wannachar.sujindawat" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.threads.com/@kimwannachar?hl=th" target="_blank" rel="noopener">Threads</a>
+      <a href="https://www.linkedin.com/in/kimwannachar/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:kimwannachar@gmail.com">Email</a>
+      <a href="/feed.xml">RSS</a>
+    </div>
+    <a href="/">© 2026 Kim Wannachar · wannachar.com</a>
   </div>
 </footer>
-
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var done=function(){b.textContent='คัดลอกแล้ว';setTimeout(function(){b.textContent='คัดลอกลิงก์'},2000)};
+    if(navigator.clipboard){navigator.clipboard.writeText(b.dataset.copy).then(done)}
+    else{window.prompt('คัดลอกลิงก์นี้',b.dataset.copy)}
+  });
+});
+</script>
 </body>
 </html>
