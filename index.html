@@ -422,10 +422,19 @@
       <a href="/journal/">Morning &amp; Night</a>
       <a href="/feed.xml">RSS</a>
     </div>
-    <span class="foot-note">อ่านให้ลึก เขียนให้เข้าใจ 🌿 · © Kim Wannachar · wannachar.com</span>
+    <span class="foot-note">อ่านให้ลึก เขียนให้เข้าใจ 🌿 · © Kim Wannachar · wannachar.com<span data-views="TOTAL" hidden> · ผู้อ่านแวะมาแล้ว <span data-n></span> คน</span></span>
   </div>
 </footer>
 
+<script>
+document.querySelectorAll('[data-views]').forEach(function(el){
+  var path = el.dataset.views || location.pathname;
+  fetch('https://kimwannachar.goatcounter.com/counter/' + encodeURIComponent(path) + '.json')
+    .then(function(r){ return r.ok ? r.json() : null })
+    .then(function(d){ if(d && d.count){ el.querySelector('[data-n]').textContent = d.count; el.hidden = false } })
+    .catch(function(){});
+});
+</script>
 <script data-goatcounter="https://kimwannachar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
