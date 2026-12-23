@@ -149,6 +149,14 @@
     vertical-align:2px;white-space:nowrap;
   }
 
+  /* ---------- start here ---------- */
+  .start-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+  .start-list li{border-top:2px solid var(--line);padding-top:16px}
+  .start-list .tag{margin:0 0 8px;display:block}
+  .start-list a{font-family:'Trirong',serif;font-size:1.15rem;color:var(--navy-deep);line-height:1.5}
+  .start-list a:hover{color:var(--pink-deep)}
+  .start-list p{color:var(--navy-soft);font-size:.92rem;margin-top:6px}
+
   /* ---------- series / portfolio ---------- */
   .port-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
   .card{
@@ -237,6 +245,33 @@
   </div>
 </header>
 
+<section id="start" class="start">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>เริ่มอ่านที่นี่</h2>
+      <span class="sec-note">ถ้าเพิ่งมาครั้งแรก สามเรื่องนี้คือตัวฉันในแต่ละโลก</span>
+    </div>
+    <!-- เลือกบทความแนะนำได้ที่นี่: เปลี่ยน slug ในลิงก์ /articles/<slug>/ -->
+    <ul class="start-list">
+      <li>
+        <span class="tag tag-sys">ระบบ</span>
+        <a href="/articles/kafka/">“ทำไมไม่เชื่อ Kafka ไปเลย?”</a>
+        <p>บรรยากาศการประชุมค่อนไปทางอึดอัดนิดๆ หลังจากทีมฉันแจ้งทีมอื่นๆ ไปว่า เราต้องทำการ reconcile data เพื่อให้ได้มาซึ่ง ความน่าเชื่อถือของข้อมูล…</p>
+      </li>
+      <li>
+        <span class="tag tag-mind">คน</span>
+        <a href="/articles/leadership-da-series-1-self-check/">Leadership da series~1.Self Check</a>
+        <p>People join companies, they leave managers “ผู้คนสมัครงานเพราะต้องการเข้าร่วมงานกับองค์กร แต่พวกเขาต้องลาออกเพราะหัวหน้า”…</p>
+      </li>
+      <li>
+        <span class="tag tag-life">ชีวิต</span>
+        <a href="/articles/story-d091aabbb5e0/">นอนดีมีสุข — มาปรับนาฬิกาชีวิตกันเถอะ</a>
+        <p>เท่าที่สังเกตุ และที่ได้เม้ามอยกับเพื่อนๆ ที่ทำงานสายไอทีด้วยกัน ส่วนใหญ่จะประสบปัญหาเกี่ยวกับการนอนกันค่ะ…</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
 <section id="articles">
   <div class="wrap">
     <div class="sec-head">
@@ -256,7 +291,7 @@
         <p>เมื่อฉันเปลี่ยนเป้าหมายของ 1:1 จาก 'จะ feedback อย่างไรไม่ให้กระทบใจ' เป็น 'ฉันจะเพิ่มคุณค่าให้น้องคนนี้ได้อย่างไร' บรรยากาศทั้งหมดก็เปลี่ยนไป</p>
         <span class="tag tag-mind">คน</span>
       </div>
-      <span class="meta">ส.ค. 2026</span>
+      <span class="meta">ส.ค. 2026 · อ่าน 2 นาที</span>
     </article>
 
     <article class="article">
@@ -266,7 +301,7 @@
         <p>บรรยากาศการประชุมค่อนไปทางอึดอัดนิดๆ หลังจากทีมฉันแจ้งทีมอื่นๆ ไปว่า เราต้องทำการ reconcile data เพื่อให้ได้มาซึ่ง ความน่าเชื่อถือของข้อมูล…</p>
         <span class="tag tag-sys">ระบบ</span>
       </div>
-      <span class="meta">ก.ค. 2026</span>
+      <span class="meta">ก.ค. 2026 · อ่าน 2 นาที</span>
     </article>
 
     <article class="article">
@@ -276,7 +311,7 @@
         <p>มาออกแบบ audit log ตามระดับการใช้งานกันนะคะ</p>
         <span class="tag tag-sys">ระบบ</span>
       </div>
-      <span class="meta">มิ.ย. 2026</span>
+      <span class="meta">มิ.ย. 2026 · อ่าน 2 นาที</span>
     </article>
 
     <article class="article">
@@ -286,7 +321,7 @@
         <p>'ปัญญาประดิษฐ์แบบคุ้มค่า' — ใช้ AI อย่างไรให้คุ้มทั้งเงินและทรัพยากร</p>
         <span class="tag tag-sys">ระบบ</span>
       </div>
-      <span class="meta">พ.ค. 2026</span>
+      <span class="meta">พ.ค. 2026 · อ่าน 1 นาที</span>
     </article>
 
     <article class="article">
@@ -296,7 +331,7 @@
         <p>เมื่อความเชื่อขัดแย้งกับการกระทำ เราจัดการอย่างไร?</p>
         <span class="tag tag-mind">คน</span>
       </div>
-      <span class="meta">ก.ย. 2025</span>
+      <span class="meta">ก.ย. 2025 · อ่าน 2 นาที</span>
     </article>
 
     <article class="article">
@@ -306,7 +341,7 @@
         <p>แรงจูงใจ — ลำดับขั้นความต้องการของมาสโลว์</p>
         <span class="tag tag-mind">คน</span>
       </div>
-      <span class="meta">ก.ย. 2025</span>
+      <span class="meta">ก.ย. 2025 · อ่าน 4 นาที</span>
     </article>
     <!-- MEDIUM-ARTICLES:END -->
     <div class="more-wrap">
@@ -321,18 +356,18 @@
       <h2>ซีรีส์ที่เขียนต่อเนื่อง</h2>
     </div>
     <div class="port-grid">
-      <div class="card" style="--card-accent:var(--pink-deep)">
-        <span class="kind">ซีรีส์</span>
+      <a class="card" href="/series/leadership-da-series/" style="--card-accent:var(--pink-deep);display:block">
+        <span class="kind">ซีรีส์ · อ่านทุกตอน →</span>
         <h3>Leadership da series</h3>
         <p>บันทึกการเดินทางจากคนทำระบบ สู่คนนำทีม ว่าด้วยบทเรียนที่ตำแหน่งไม่เคยสอน แต่สถานการณ์สอน
            </p>
-      </div>
-      <div class="card" style="--card-accent:var(--navy)">
-        <span class="kind">ซีรีส์</span>
+      </a>
+      <a class="card" href="/series/system-design-in-practice/" style="--card-accent:var(--navy);display:block">
+        <span class="kind">ซีรีส์ · อ่านทุกตอน →</span>
         <h3>System Design in Practice</h3>
         <p>system design ฉบับสนามจริง ที่มีทั้งข้อจำกัด การเมือง และ deadline อยู่ในสมการ
            </p>
-      </div>
+      </a>
       <div class="card" id="letter" style="--card-accent:var(--sage)">
         <span class="kind">จดหมาย · เปิดรับแล้ว</span>
         <h3>จดหมายจากวรรณชา</h3>
