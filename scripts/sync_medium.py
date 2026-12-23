@@ -20,9 +20,10 @@ import json
 import re
 import sys
 import urllib.request
+from datetime import datetime
 from email.utils import parsedate_to_datetime, format_datetime
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import quote, unquote
 
 ROOT = Path(__file__).resolve().parent.parent
 INDEX = ROOT / "index.html"
@@ -221,11 +222,129 @@ ARTICLE_CSS = """
   .a-journal-mark{color:#B8955A;letter-spacing:.3em;white-space:nowrap;padding-top:2px}
   .a-journal b{color:var(--navy-deep);font-weight:500}
   .a-journal a{color:var(--navy-deep);text-decoration:underline;text-decoration-color:#B8955A;text-underline-offset:3px}
+  .a-end{margin-top:40px;font-size:.95rem;color:var(--navy-soft);line-height:1.8}
+  .a-end p{margin:0 0 14px}
+  .a-end a,.a-end button{color:var(--navy-deep);text-decoration:underline;
+    text-decoration-color:var(--pink-deep);text-underline-offset:3px}
+  .a-end button{font:inherit;background:none;border:0;padding:0;cursor:pointer}
+  .a-label{font-family:'Trirong',serif;font-style:italic;color:var(--navy-soft);margin-right:6px}
+  .a-share a,.a-share button{margin:0 4px}
+  .a-author{display:flex;gap:16px;align-items:flex-start;margin-top:36px;padding-top:24px;
+    border-top:1px solid var(--line)}
+  .a-author img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
+  .a-author b{color:var(--navy-deep);font-weight:500}
+  .a-next{margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+  .a-next ul{list-style:none;margin:6px 0 0;padding:0}
+  .a-next li{margin:6px 0}
+  .a-next a{text-decoration:none;font-family:'Trirong',serif;font-size:1.05rem}
+  .a-next a:hover{text-decoration:underline;text-decoration-color:var(--pink-deep)}
+  .a-next small{color:var(--navy-soft);margin-left:6px}
   footer{border-top:1px solid var(--line);padding:36px 0;background:var(--navy-deep);color:#EFE6EA}
   .foot-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.85rem}
+  .foot-links{display:flex;gap:18px;flex-wrap:wrap}
   .foot-inner a{color:#EFE6EA;text-decoration:none}
   .foot-inner a:hover{text-decoration:underline;color:var(--pink)}
 """
+
+
+EMAIL = "kimwannachar@gmail.com"
+SUBSCRIBE_URL = (f"mailto:{EMAIL}?subject="
+                 + quote("สมัครรับจดหมายจากวรรณชา")
+                 + "&body=" + quote("อยากรับบทความใหม่ทางอีเมลค่ะ/ครับ"))
+# Articles that belong to a numbered series: slug prefix → series name.
+SERIES_PREFIXES = {
+    "leadership-da-series-": "Leadership da series",
+    "read-leading-change-": "Leading Change",
+}
+CONTENT_START = "<!-- CONTENT:START -->"
+CONTENT_END = "<!-- CONTENT:END -->"
+
+SITE_FOOTER = f'''<footer>
+  <div class="wrap foot-inner">
+    <div class="foot-links">
+      <a href="https://medium.com/@kimwannachar." target="_blank" rel="noopener">Medium</a>
+      <a href="https://www.facebook.com/wannachar.sujindawat" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.threads.com/@kimwannachar?hl=th" target="_blank" rel="noopener">Threads</a>
+      <a href="https://www.linkedin.com/in/kimwannachar/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:{EMAIL}">Email</a>
+      <a href="/feed.xml">RSS</a>
+    </div>
+    <a href="/">© 2026 Kim Wannachar · wannachar.com</a>
+  </div>
+</footer>'''
+
+COPY_SCRIPT = """<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var done=function(){b.textContent='คัดลอกแล้ว';setTimeout(function(){b.textContent='คัดลอกลิงก์'},2000)};
+    if(navigator.clipboard){navigator.clipboard.writeText(b.dataset.copy).then(done)}
+    else{window.prompt('คัดลอกลิงก์นี้',b.dataset.copy)}
+  });
+});
+</script>"""
+
+
+def pick_next(meta, all_metas, n=2):
+    """Up to n articles to read next: series neighbours first, then the
+    closest articles (by date) in the same thread."""
+    others = [m for m in all_metas if m["slug"] != meta["slug"]]
+    picks = []
+    for prefix in SERIES_PREFIXES:
+        if meta["slug"].startswith(prefix):
+            series = sorted((m for m in all_metas if m["slug"].startswith(prefix)),
+                            key=lambda m: m["pub_iso"])
+            i = [m["slug"] for m in series].index(meta["slug"])
+            if i + 1 < len(series):
+                picks.append((series[i + 1], "ตอนถัดไป"))
+            if i > 0:
+                picks.append((series[i - 1], "ตอนก่อนหน้า"))
+    taken = {meta["slug"]} | {m["slug"] for m, _ in picks}
+    same = [m for m in others if m["swatch"] == meta["swatch"] and m["slug"] not in taken]
+    same.sort(key=lambda m: abs(datetime.fromisoformat(m["pub_iso"])
+                                 - datetime.fromisoformat(meta["pub_iso"])))
+    picks += [(m, "") for m in same]
+    return picks[:n]
+
+
+def render_extras(meta, all_metas):
+    """Reader-connection block under every article: reply, share, author,
+    read next."""
+    esc = lambda s: html.escape(s, quote=False)
+    esc_attr = lambda s: html.escape(s, quote=True)
+    url = f"{SITE}/articles/{meta['slug']}/"
+    u = quote(url, safe="")
+    reply = f"mailto:{EMAIL}?subject=" + quote("เรื่อง " + meta["title"])
+    share = [
+        ("LINE", f"https://social-plugins.line.me/lineit/share?url={u}"),
+        ("Facebook", f"https://www.facebook.com/sharer/sharer.php?u={u}"),
+        ("Threads", "https://www.threads.net/intent/post?text="
+                    + quote(f"{meta['title']} {url}", safe="")),
+    ]
+    share_html = " · ".join(
+        f'<a href="{esc_attr(h)}" target="_blank" rel="noopener">{n}</a>' for n, h in share)
+    nxt = pick_next(meta, all_metas)
+    next_html = ""
+    if nxt:
+        items = "\n".join(
+            f'        <li><a href="/articles/{m["slug"]}/">{esc(m["title"])}</a>'
+            + (f"<small>{label}</small>" if label else "") + "</li>"
+            for m, label in nxt)
+        next_html = f'''
+    <div class="a-next">
+      <span class="a-label">อ่านต่อ</span>
+      <ul>
+{items}
+      </ul>
+    </div>'''
+    return f'''    <section class="a-end" aria-label="หลังอ่านจบ">
+      <p>ถ้าเรื่องนี้ตรงกับประสบการณ์ของคุณ หรือคุณเห็นต่าง <a href="{esc_attr(reply)}">ตอบกลับทางอีเมล</a>ได้เลยค่ะ ฉันอ่านทุกฉบับ</p>
+      <p class="a-share"><span class="a-label">แชร์</span>{share_html} · <button type="button" data-copy="{esc_attr(url)}">คัดลอกลิงก์</button></p>
+      <div class="a-author">
+        <img src="/kim-avatar.png" alt="" width="56" height="56" loading="lazy">
+        <p><b>วรรณชา</b> IT Platform Lead ที่ทำระบบมากว่า 20 ปี เขียนเรื่องระบบ คน และชีวิต<br>
+        <a href="{esc_attr(SUBSCRIBE_URL)}">รับบทความใหม่ทางอีเมล</a> · <a href="https://www.threads.com/@kimwannachar?hl=th" target="_blank" rel="noopener">Threads</a> · <a href="https://www.linkedin.com/in/kimwannachar/" target="_blank" rel="noopener">LinkedIn</a> · <a href="/feed.xml">RSS</a></p>
+      </div>{next_html}
+    </section>'''
 
 
 JOURNAL_PROMO = '''    <aside class="a-journal">
@@ -234,7 +353,7 @@ JOURNAL_PROMO = '''    <aside class="a-journal">
     </aside>'''
 
 
-def render_article_page(meta, content_html):
+def render_article_page(meta, content_html, extras_html=""):
     esc = lambda s: html.escape(s, quote=False)
     esc_attr = lambda s: html.escape(s, quote=True)
     og_image = (f"{SITE}/articles/{meta['slug']}/{meta['image']}"
@@ -291,20 +410,18 @@ def render_article_page(meta, content_html):
       <div class="a-meta">{meta["date_th"]}</div>
     </div>
     <div class="content">
+{CONTENT_START}
 {content_html}
+{CONTENT_END}
     </div>
 {foot_html}
+{extras_html}
 {promo_html}
   </article>
 </main>
 
-<footer>
-  <div class="wrap foot-inner">
-    <span>© 2026 Kim Wannachar</span>
-    <a href="/">wannachar.com</a>
-  </div>
-</footer>
-
+{SITE_FOOTER}
+{COPY_SCRIPT if extras_html else ""}
 </body>
 </html>
 '''
@@ -395,6 +512,40 @@ def build_feed():
     return len(metas)
 
 
+def extract_content(page_html: str) -> str:
+    """Pull the article body back out of a rendered page."""
+    if CONTENT_START in page_html:
+        return page_html.split(CONTENT_START, 1)[1].split(CONTENT_END, 1)[0].strip("\n")
+    # Pages rendered before the CONTENT markers existed: the body runs from
+    # <div class="content"> to the </div> just before the Medium credit,
+    # the journal promo, or the end of the article.
+    body = page_html.split('<div class="content">\n', 1)[1]
+    body = body.split("\n  </article>", 1)[0]
+    body = re.split(r'\n    </div>(?:\n    <div class="a-foot">|\n    <aside class="a-journal">|\s*$)', body, maxsplit=1)[0]
+    return body
+
+
+def refresh_article_pages(all_metas):
+    """Re-render every article page from its meta.json + stored body so the
+    template (reader block, read-next links, footer) stays current on all
+    pages, not only the ones still in the Medium RSS window."""
+    for meta in all_metas:
+        page = ARTICLES_DIR / meta["slug"] / "index.html"
+        if not page.exists():
+            continue
+        content_html = extract_content(page.read_text(encoding="utf-8"))
+        page.write_text(render_article_page(meta, content_html,
+                                            render_extras(meta, all_metas)),
+                        encoding="utf-8")
+
+
+def load_all_metas():
+    metas = [json.loads(f.read_text(encoding="utf-8"))
+             for f in ARTICLES_DIR.glob("*/meta.json")]
+    metas.sort(key=lambda m: m["pub_iso"], reverse=True)
+    return metas
+
+
 def process_item(item, overrides):
     override = overrides.get(medium_slug(item["link"]))
     slug = derive_slug(item["link"], override)
@@ -451,6 +602,15 @@ def is_response(item, overrides) -> bool:
 
 
 def main():
+    if "--refresh-only" in sys.argv:
+        # Rebuild pages/indexes/feed from what is already on disk; no network.
+        all_metas = load_all_metas()
+        refresh_article_pages(all_metas)
+        write_indexes(all_metas)
+        build_feed()
+        print(f"Refreshed {len(all_metas)} article pages from disk.")
+        return
+
     xml_text = fetch(FEED_URL).decode("utf-8")
     items = parse_items(xml_text)
     if not items:
@@ -476,10 +636,9 @@ def main():
 
     # Collect EVERY article — feed items plus any manually imported ones —
     # sorted newest first, then rebuild both index views from them.
-    all_metas = [json.loads(f.read_text(encoding="utf-8"))
-                 for f in ARTICLES_DIR.glob("*/meta.json")]
-    all_metas.sort(key=lambda m: m["pub_iso"], reverse=True)
+    all_metas = load_all_metas()
 
+    refresh_article_pages(all_metas)
     write_indexes(all_metas)
     total = build_feed()
     print(f"Refreshed {len(fresh)} pages from the feed; homepage teases the "

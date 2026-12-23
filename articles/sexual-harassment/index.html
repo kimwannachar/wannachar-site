@@ -39,6 +39,7 @@
   .a-tag{font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
     color:var(--navy-soft)}
   .a-tag.mind{color:#B0728C}
+  .a-tag.life{color:#4F7A5E}
   h1{font-family:'Trirong',serif;font-size:clamp(1.6rem,4.4vw,2.3rem);line-height:1.55;
     font-weight:400;color:var(--navy-deep);margin:12px 0 14px}
   .a-meta{font-family:'Trirong',serif;font-style:italic;font-size:.9rem;color:var(--navy-soft)}
@@ -69,8 +70,26 @@
   .a-journal-mark{color:#B8955A;letter-spacing:.3em;white-space:nowrap;padding-top:2px}
   .a-journal b{color:var(--navy-deep);font-weight:500}
   .a-journal a{color:var(--navy-deep);text-decoration:underline;text-decoration-color:#B8955A;text-underline-offset:3px}
+  .a-end{margin-top:40px;font-size:.95rem;color:var(--navy-soft);line-height:1.8}
+  .a-end p{margin:0 0 14px}
+  .a-end a,.a-end button{color:var(--navy-deep);text-decoration:underline;
+    text-decoration-color:var(--pink-deep);text-underline-offset:3px}
+  .a-end button{font:inherit;background:none;border:0;padding:0;cursor:pointer}
+  .a-label{font-family:'Trirong',serif;font-style:italic;color:var(--navy-soft);margin-right:6px}
+  .a-share a,.a-share button{margin:0 4px}
+  .a-author{display:flex;gap:16px;align-items:flex-start;margin-top:36px;padding-top:24px;
+    border-top:1px solid var(--line)}
+  .a-author img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
+  .a-author b{color:var(--navy-deep);font-weight:500}
+  .a-next{margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+  .a-next ul{list-style:none;margin:6px 0 0;padding:0}
+  .a-next li{margin:6px 0}
+  .a-next a{text-decoration:none;font-family:'Trirong',serif;font-size:1.05rem}
+  .a-next a:hover{text-decoration:underline;text-decoration-color:var(--pink-deep)}
+  .a-next small{color:var(--navy-soft);margin-left:6px}
   footer{border-top:1px solid var(--line);padding:36px 0;background:var(--navy-deep);color:#EFE6EA}
   .foot-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.85rem}
+  .foot-links{display:flex;gap:18px;flex-wrap:wrap}
   .foot-inner a{color:#EFE6EA;text-decoration:none}
   .foot-inner a:hover{text-decoration:underline;color:var(--pink)}
 </style>
@@ -80,7 +99,7 @@
 <nav>
   <div class="wrap nav-inner">
     <a class="logo" href="/">Kim <span>Wannachar</span></a>
-    <a class="back" href="/#articles">← บทความทั้งหมด</a>
+    <a class="back" href="/articles/">← บทความทั้งหมด</a>
   </div>
 </nav>
 
@@ -92,11 +111,29 @@
       <div class="a-meta">พ.ย. 2023</div>
     </div>
     <div class="content">
+<!-- CONTENT:START -->
 <hr><p>อยากสอนน้องหญิงทั้งหลายว่า ถ้าเจอคนที่ล้ำเส้นหยาบโลน ให้กลับมาทบทวนตัวเองก่อน ว่าเราไม่ได้เริ่มก่อน หรือไม่ได้มีวี่แววเปิดโอกาสให้คนประเภทคุกคามพวกนี้เลย</p><p>ถ้าเรามั่นใจว่า เราวางตัวดีแล้ว แต่คนประเภทนี้ยังเข้ามาคุกคามเรา ซึ่งแน่นอนเราต้องปกป้องตัวเองก่อนเป็นสิ่งแรก “ตนเป็นที่พึ่งแห่งตนเสมอ”</p><p>และอย่าได้สงสัยในตัวเอง หยุดตั้งคำถามว่า <br>- ทำไมเราต้องโดนกระทำแบบนี้? <br>- ทำไมเค้าต้องมาทำกับเราแบบนี้? <br>- เราทำผิดอะไร?<br> ชุดคำถามเหล่านี้ใช้กับคนโรคจิตไม่ได้ค่ะ</p><p>ความหนักแน่นชัดเจนช่วยเราได้ เมื่อเราถูกคุกคาม แสดงออกให้ชัดเจนว่าเราไม่ชอบ ซึ่งเราต้องพิจารณาเลือกปฏิบัติให้ถูกต้องเหมาะสมแล้วแต่สถานการณ์ <strong>แต่ต้องหนักแน่นและชัดเจน</strong></p><p>ข้อมูลอ้างอิงเพิ่มเติม <a href="https://www.petcharavejhospital.com/en/Article/article_detail/Sexual_Harassment">https://www.petcharavejhospital.com/en/Article/article_detail/Sexual_Harassment</a><br><a href="https://www.thairath.co.th/lifestyle/life/2367891">https://www.thairath.co.th/lifestyle/life/2367891</a><br><a href="https://www.mangozero.com/what-is-sexual-harassment/">https://www.mangozero.com/what-is-sexual-harassment/</a></p>
+<!-- CONTENT:END -->
     </div>
     <div class="a-foot">
       บทความนี้เผยแพร่ครั้งแรกบน <a href="https://medium.com/@kimwannachar./Sexual-Harassment-01d3d2a6f753" target="_blank" rel="noopener">Medium</a>
     </div>
+    <section class="a-end" aria-label="หลังอ่านจบ">
+      <p>ถ้าเรื่องนี้ตรงกับประสบการณ์ของคุณ หรือคุณเห็นต่าง <a href="mailto:kimwannachar@gmail.com?subject=%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%20Sexual%20Harassment">ตอบกลับทางอีเมล</a>ได้เลยค่ะ ฉันอ่านทุกฉบับ</p>
+      <p class="a-share"><span class="a-label">แชร์</span><a href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.wannachar.com%2Farticles%2Fsexual-harassment%2F" target="_blank" rel="noopener">LINE</a> · <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.wannachar.com%2Farticles%2Fsexual-harassment%2F" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.threads.net/intent/post?text=Sexual%20Harassment%20https%3A%2F%2Fwww.wannachar.com%2Farticles%2Fsexual-harassment%2F" target="_blank" rel="noopener">Threads</a> · <button type="button" data-copy="https://www.wannachar.com/articles/sexual-harassment/">คัดลอกลิงก์</button></p>
+      <div class="a-author">
+        <img src="/kim-avatar.png" alt="" width="56" height="56" loading="lazy">
+        <p><b>วรรณชา</b> IT Platform Lead ที่ทำระบบมากว่า 20 ปี เขียนเรื่องระบบ คน และชีวิต<br>
+        <a href="mailto:kimwannachar@gmail.com?subject=%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%88%E0%B8%94%E0%B8%AB%E0%B8%A1%E0%B8%B2%E0%B8%A2%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%A7%E0%B8%A3%E0%B8%A3%E0%B8%93%E0%B8%8A%E0%B8%B2&amp;body=%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%9A%E0%B8%97%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%AD%E0%B8%B5%E0%B9%80%E0%B8%A1%E0%B8%A5%E0%B8%84%E0%B9%88%E0%B8%B0/%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A">รับบทความใหม่ทางอีเมล</a> · <a href="https://www.threads.com/@kimwannachar?hl=th" target="_blank" rel="noopener">Threads</a> · <a href="https://www.linkedin.com/in/kimwannachar/" target="_blank" rel="noopener">LinkedIn</a> · <a href="/feed.xml">RSS</a></p>
+      </div>
+    <div class="a-next">
+      <span class="a-label">อ่านต่อ</span>
+      <ul>
+        <li><a href="/articles/story-47e12a4a6649/">ความกรุณา</a></li>
+        <li><a href="/articles/self-reflect-2024/">Self Reflect~2024</a></li>
+      </ul>
+    </div>
+    </section>
     <aside class="a-journal">
       <span class="a-journal-mark">☼ ☾</span>
       <div><b>Morning &amp; Night</b> — สมุดบันทึกวันละสองบรรทัด ที่ฉันทำขึ้นเพื่อให้คุณเห็น ‘คุณ’ ชัดขึ้น <a href="/journal/">ดูข้างในเล่ม →</a></div>
@@ -106,10 +143,25 @@
 
 <footer>
   <div class="wrap foot-inner">
-    <span>© 2026 Kim Wannachar</span>
-    <a href="/">wannachar.com</a>
+    <div class="foot-links">
+      <a href="https://medium.com/@kimwannachar." target="_blank" rel="noopener">Medium</a>
+      <a href="https://www.facebook.com/wannachar.sujindawat" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.threads.com/@kimwannachar?hl=th" target="_blank" rel="noopener">Threads</a>
+      <a href="https://www.linkedin.com/in/kimwannachar/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:kimwannachar@gmail.com">Email</a>
+      <a href="/feed.xml">RSS</a>
+    </div>
+    <a href="/">© 2026 Kim Wannachar · wannachar.com</a>
   </div>
 </footer>
-
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var done=function(){b.textContent='คัดลอกแล้ว';setTimeout(function(){b.textContent='คัดลอกลิงก์'},2000)};
+    if(navigator.clipboard){navigator.clipboard.writeText(b.dataset.copy).then(done)}
+    else{window.prompt('คัดลอกลิงก์นี้',b.dataset.copy)}
+  });
+});
+</script>
 </body>
 </html>

@@ -39,6 +39,7 @@
   .a-tag{font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
     color:var(--navy-soft)}
   .a-tag.mind{color:#B0728C}
+  .a-tag.life{color:#4F7A5E}
   h1{font-family:'Trirong',serif;font-size:clamp(1.6rem,4.4vw,2.3rem);line-height:1.55;
     font-weight:400;color:var(--navy-deep);margin:12px 0 14px}
   .a-meta{font-family:'Trirong',serif;font-style:italic;font-size:.9rem;color:var(--navy-soft)}
@@ -69,8 +70,26 @@
   .a-journal-mark{color:#B8955A;letter-spacing:.3em;white-space:nowrap;padding-top:2px}
   .a-journal b{color:var(--navy-deep);font-weight:500}
   .a-journal a{color:var(--navy-deep);text-decoration:underline;text-decoration-color:#B8955A;text-underline-offset:3px}
+  .a-end{margin-top:40px;font-size:.95rem;color:var(--navy-soft);line-height:1.8}
+  .a-end p{margin:0 0 14px}
+  .a-end a,.a-end button{color:var(--navy-deep);text-decoration:underline;
+    text-decoration-color:var(--pink-deep);text-underline-offset:3px}
+  .a-end button{font:inherit;background:none;border:0;padding:0;cursor:pointer}
+  .a-label{font-family:'Trirong',serif;font-style:italic;color:var(--navy-soft);margin-right:6px}
+  .a-share a,.a-share button{margin:0 4px}
+  .a-author{display:flex;gap:16px;align-items:flex-start;margin-top:36px;padding-top:24px;
+    border-top:1px solid var(--line)}
+  .a-author img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
+  .a-author b{color:var(--navy-deep);font-weight:500}
+  .a-next{margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+  .a-next ul{list-style:none;margin:6px 0 0;padding:0}
+  .a-next li{margin:6px 0}
+  .a-next a{text-decoration:none;font-family:'Trirong',serif;font-size:1.05rem}
+  .a-next a:hover{text-decoration:underline;text-decoration-color:var(--pink-deep)}
+  .a-next small{color:var(--navy-soft);margin-left:6px}
   footer{border-top:1px solid var(--line);padding:36px 0;background:var(--navy-deep);color:#EFE6EA}
   .foot-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.85rem}
+  .foot-links{display:flex;gap:18px;flex-wrap:wrap}
   .foot-inner a{color:#EFE6EA;text-decoration:none}
   .foot-inner a:hover{text-decoration:underline;color:var(--pink)}
 </style>
@@ -80,7 +99,7 @@
 <nav>
   <div class="wrap nav-inner">
     <a class="logo" href="/">Kim <span>Wannachar</span></a>
-    <a class="back" href="/#articles">← บทความทั้งหมด</a>
+    <a class="back" href="/articles/">← บทความทั้งหมด</a>
   </div>
 </nav>
 
@@ -92,11 +111,29 @@
       <div class="a-meta">ก.ย. 2023</div>
     </div>
     <div class="content">
+<!-- CONTENT:START -->
 <hr><p>สิ่งแรกเลยที่คุณต้องมี คือ สติ เพราะไม่ว่าคุณจะเสียใจอ่อนแอแค่ไหน จงมี สติ เพื่อไม่ให้คุณไปทำเรื่องเสียหายให้กับตัวเอง เมื่อคุณดึงสติได้แล้วให้คุณลองทำตาม step ต่อไปนี้นะคะ</p><ol><li>ร้องไห้ไปก่อนค่ะ ระบายทุกสิ่งในใจออกมาเป็นน้ำตา มีผลการทดลองทางวิทยาศาสตร์ยืนยันว่าเมื่อร่างกายเราหลั่งน้ำตา จะมีการหลั่งฮอร์โมนออกซิโทซิน และเอนโดฟินที่ช่วยให้รู้สึกสบายใจออกมาด้วยค่ะ <a href="https://thematter.co/social/crying-is-good/191372#:~:text=%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B9%84%E0%B8%AB%E0%B9%89%E0%B8%99%E0%B8%B1%E0%B9%89%E0%B8%99%E0%B8%8A%E0%B9%88%E0%B8%A7%E0%B8%A2%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%95%E0%B8%B8%E0%B9%89%E0%B8%99,%E0%B9%83%E0%B8%88%E0%B9%84%E0%B8%94%E0%B9%89%E0%B8%94%E0%B8%B5%E0%B8%82%E0%B8%B6%E0%B9%89%E0%B8%99%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2">reference</a></li><li>ส่องกระจกค่ะ แล้วลองคุยกับตัวเองว่า ถามคำถามกับตัวเองทั้งสองข้อนี้<br>- ใครกันที่รักคุณมากที่สุด?<br>- ใครกันที่ต้องรับผิดชอบชีวิตของคุณ?<br>ซึ่งแน่นอนคำตอบ คือ ตัวคุณเองค่ะ</li><li>เช็คตารางชีวิตของคุณค่ะ เททุกอย่างเท่าที่เทได้ อะไรที่เลื่อนออกไปได้ เลื่อนออกไปก่อนค่ะ อะไรที่เลื่อนไม่ได้ <strong>ทำให้เสร็จลุล่วงค่ะ</strong></li><li>นอนค่ะ <strong>จิตใจแข็งแกร่ง จะอยู่กับร่างกายที่แข็งแรง</strong> เพราะฉะนั้นเราต้องนอนเพื่อฟื้นฟูร่างกายและจิตใจค่ะ ถ้านอนไม่หลับลองดื่มชาคาร์โมมายด์อุ่นๆ นมอุ่นๆ</li><li>เริ่มวันใหม่ด้วยหน้าที่ และความรับผิดชอบให้ดีที่สุดค่ะ <strong>พลัง focus ของคุณจะช่วยให้คุณผ่านช่วงวิกฤตินี้ไปได้</strong> หากจิตใจคุณยังอ่อนล้า ให้คุณบอกกับตัวเองว่า เดี๋ยวจะให้เวลากลับมาเสียใจเรื่องนี้อีกช่วงก่อนนอน หรือหลังเลิกงาน ขึ้นอยู่กับคุณตกลงกับตัวเองค่ะ</li></ol><p>เราควบคุมปัจจัยภายนอกที่มากระทบจิตใจเราไม่ได้ แต่เราสามารถเลือกที่จะควมคุมการกระทำเราได้ ไม่ใช่เรื่องง่ายแต่อย่างน้อยเราก็ได้พยายามค่ะ</p><p>ขอบคุณค่ะ</p>
+<!-- CONTENT:END -->
     </div>
     <div class="a-foot">
       บทความนี้เผยแพร่ครั้งแรกบน <a href="https://medium.com/@kimwannachar./--------------------------24---------d71fd8f7677e" target="_blank" rel="noopener">Medium</a>
     </div>
+    <section class="a-end" aria-label="หลังอ่านจบ">
+      <p>ถ้าเรื่องนี้ตรงกับประสบการณ์ของคุณ หรือคุณเห็นต่าง <a href="mailto:kimwannachar@gmail.com?subject=%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%20%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%84%E0%B8%B8%E0%B8%93%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A7%E0%B8%A5%E0%B8%B2%E0%B8%AD%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B9%81%E0%B8%AD%E0%B9%80%E0%B8%9E%E0%B8%B5%E0%B8%A2%E0%B8%87%2024%20%E0%B8%8A%E0%B8%B1%E0%B9%88%E0%B8%A7%E0%B9%82%E0%B8%A1%E0%B8%87">ตอบกลับทางอีเมล</a>ได้เลยค่ะ ฉันอ่านทุกฉบับ</p>
+      <p class="a-share"><span class="a-label">แชร์</span><a href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.wannachar.com%2Farticles%2F24%2F" target="_blank" rel="noopener">LINE</a> · <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.wannachar.com%2Farticles%2F24%2F" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.threads.net/intent/post?text=%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%84%E0%B8%B8%E0%B8%93%E0%B8%A1%E0%B8%B5%E0%B9%80%E0%B8%A7%E0%B8%A5%E0%B8%B2%E0%B8%AD%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B9%81%E0%B8%AD%E0%B9%80%E0%B8%9E%E0%B8%B5%E0%B8%A2%E0%B8%87%2024%20%E0%B8%8A%E0%B8%B1%E0%B9%88%E0%B8%A7%E0%B9%82%E0%B8%A1%E0%B8%87%20https%3A%2F%2Fwww.wannachar.com%2Farticles%2F24%2F" target="_blank" rel="noopener">Threads</a> · <button type="button" data-copy="https://www.wannachar.com/articles/24/">คัดลอกลิงก์</button></p>
+      <div class="a-author">
+        <img src="/kim-avatar.png" alt="" width="56" height="56" loading="lazy">
+        <p><b>วรรณชา</b> IT Platform Lead ที่ทำระบบมากว่า 20 ปี เขียนเรื่องระบบ คน และชีวิต<br>
+        <a href="mailto:kimwannachar@gmail.com?subject=%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%88%E0%B8%94%E0%B8%AB%E0%B8%A1%E0%B8%B2%E0%B8%A2%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%A7%E0%B8%A3%E0%B8%A3%E0%B8%93%E0%B8%8A%E0%B8%B2&amp;body=%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%9A%E0%B8%97%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%AD%E0%B8%B5%E0%B9%80%E0%B8%A1%E0%B8%A5%E0%B8%84%E0%B9%88%E0%B8%B0/%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A">รับบทความใหม่ทางอีเมล</a> · <a href="https://www.threads.com/@kimwannachar?hl=th" target="_blank" rel="noopener">Threads</a> · <a href="https://www.linkedin.com/in/kimwannachar/" target="_blank" rel="noopener">LinkedIn</a> · <a href="/feed.xml">RSS</a></p>
+      </div>
+    <div class="a-next">
+      <span class="a-label">อ่านต่อ</span>
+      <ul>
+        <li><a href="/articles/story-28ef761098eb/">ควบคุมโดพามีนเพิ่มการจดจ่อ</a></li>
+        <li><a href="/articles/story-5a2bbcaa5929/">นอนไม่หลับ..มาแก้ที่ปลายเหตุ</a></li>
+      </ul>
+    </div>
+    </section>
     <aside class="a-journal">
       <span class="a-journal-mark">☼ ☾</span>
       <div><b>Morning &amp; Night</b> — สมุดบันทึกวันละสองบรรทัด ที่ฉันทำขึ้นเพื่อให้คุณเห็น ‘คุณ’ ชัดขึ้น <a href="/journal/">ดูข้างในเล่ม →</a></div>
@@ -106,10 +143,25 @@
 
 <footer>
   <div class="wrap foot-inner">
-    <span>© 2026 Kim Wannachar</span>
-    <a href="/">wannachar.com</a>
+    <div class="foot-links">
+      <a href="https://medium.com/@kimwannachar." target="_blank" rel="noopener">Medium</a>
+      <a href="https://www.facebook.com/wannachar.sujindawat" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.threads.com/@kimwannachar?hl=th" target="_blank" rel="noopener">Threads</a>
+      <a href="https://www.linkedin.com/in/kimwannachar/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:kimwannachar@gmail.com">Email</a>
+      <a href="/feed.xml">RSS</a>
+    </div>
+    <a href="/">© 2026 Kim Wannachar · wannachar.com</a>
   </div>
 </footer>
-
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var done=function(){b.textContent='คัดลอกแล้ว';setTimeout(function(){b.textContent='คัดลอกลิงก์'},2000)};
+    if(navigator.clipboard){navigator.clipboard.writeText(b.dataset.copy).then(done)}
+    else{window.prompt('คัดลอกลิงก์นี้',b.dataset.copy)}
+  });
+});
+</script>
 </body>
 </html>

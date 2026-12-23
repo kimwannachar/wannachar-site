@@ -66,8 +66,30 @@
   .a-foot{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);
     font-size:.88rem;color:var(--navy-soft)}
   .a-foot a{color:var(--navy-deep)}
+  .a-journal{display:flex;gap:14px;align-items:flex-start;margin-top:48px;padding:22px 24px;border:1px solid var(--line);background:#fff;font-size:.95rem;color:var(--navy-soft);line-height:1.75}
+  .a-journal-mark{color:#B8955A;letter-spacing:.3em;white-space:nowrap;padding-top:2px}
+  .a-journal b{color:var(--navy-deep);font-weight:500}
+  .a-journal a{color:var(--navy-deep);text-decoration:underline;text-decoration-color:#B8955A;text-underline-offset:3px}
+  .a-end{margin-top:40px;font-size:.95rem;color:var(--navy-soft);line-height:1.8}
+  .a-end p{margin:0 0 14px}
+  .a-end a,.a-end button{color:var(--navy-deep);text-decoration:underline;
+    text-decoration-color:var(--pink-deep);text-underline-offset:3px}
+  .a-end button{font:inherit;background:none;border:0;padding:0;cursor:pointer}
+  .a-label{font-family:'Trirong',serif;font-style:italic;color:var(--navy-soft);margin-right:6px}
+  .a-share a,.a-share button{margin:0 4px}
+  .a-author{display:flex;gap:16px;align-items:flex-start;margin-top:36px;padding-top:24px;
+    border-top:1px solid var(--line)}
+  .a-author img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
+  .a-author b{color:var(--navy-deep);font-weight:500}
+  .a-next{margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+  .a-next ul{list-style:none;margin:6px 0 0;padding:0}
+  .a-next li{margin:6px 0}
+  .a-next a{text-decoration:none;font-family:'Trirong',serif;font-size:1.05rem}
+  .a-next a:hover{text-decoration:underline;text-decoration-color:var(--pink-deep)}
+  .a-next small{color:var(--navy-soft);margin-left:6px}
   footer{border-top:1px solid var(--line);padding:36px 0;background:var(--navy-deep);color:#EFE6EA}
   .foot-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.85rem}
+  .foot-links{display:flex;gap:18px;flex-wrap:wrap}
   .foot-inner a{color:#EFE6EA;text-decoration:none}
   .foot-inner a:hover{text-decoration:underline;color:var(--pink)}
 </style>
@@ -89,20 +111,54 @@
       <div class="a-meta">ก.ค. 2026</div>
     </div>
     <div class="content">
+<!-- CONTENT:START -->
 <figure><img alt="" src="img-1.png" /><figcaption>Generated — GPT 5.6 Sol High, Prompted — kimwannachar</figcaption></figure><p>บรรยากาศการประชุมค่อนไปทางอึดอัดนิดๆ หลังจากทีมฉันแจ้งทีมอื่นๆ ไปว่า เราต้องทำการ reconcile data เพื่อให้ได้มาซึ่ง<strong>ความน่าเชื่อถือของข้อมูล</strong> มีคำถามตามมาหลายคำถาม แต่ในบทความนี้ ฉันอยากเขียนเล่าและอธิบายคำถามนี้ค่ะ</p><blockquote>“ทำไมต้อง Reconcile ทำไมเราไม่เชื่อ Kafka ไปเลย?”</blockquote><p>ทีมฉันทำระบบที่เป็นตัวกลางในการรวบรวมข้อมูลจากระบบต่างๆ มากกว่า 10 ระบบ เพื่อให้ระบบอื่นๆ นำข้อมูลไปใช้งานต่ออีกหลายระบบ และหลายวัตถุประสงค์ค่ะ</p><p>เราออกแบบให้ทุกระบบส่ง transaction มาให้เราแบบ a-sync ด้วย Kafka เพื่อให้เราเอาไปจัดเก็บนำไปใช้งานอื่นๆ ต่อไป ในงานที่ต้องการดูข้อมูลแบบ near realtime และเรากำลังจะขอเพิ่ม scope requirement โดยให้ทุกระบบส่งข้อมูลมาให้เราตอน end of day เพื่อที่เราจะทำ process reconcile เพิ่มเติม</p><p>กลับมาที่คำถามกันค่ะ<strong><br> “ทำไมเราต้อง Reconcile?”<br></strong>เพราะเราต้องการให้ข้อมูลของเราเท่ากับระบบต้นทาง 100%</p><figure><img alt="" src="img-2.png" /><figcaption>Generated — Claude Fable5, Prompted — kimwannachar</figcaption></figure><p><strong>“ทำไมเราไม่เชื่อ Kafka ไปเลย?”<br></strong>Kafka รับประกันว่า ของที่ถูกส่งมาจะถึงปลายทาง แต่ไม่มีทางรู้เลยว่า ของที่ต้องส่งมา ถูกส่งมาครบหรือเปล่า</p><p>และเราไม่ได้ไม่เชื่อ Kafka นะคะ <br>แต่ Kafka คือ ระบบขนส่งข้อมูล ไม่ใช่ source of truth สิ่งที่เราไม่เชื่อ คือ ทุกอย่างรอบๆ Kafka ตั้งแต่ coding producer, network, ไปจนถึง consumer</p><blockquote>ตัวอย่างเช่น ระบบต้นทาง commit ลง DB สำเร็จ แต่ app crash ก่อน produce เข้า Kafka และไม่มี error โผล่ที่ไหนเลย เพราะ message นั้นไม่เคยมี ไม่เคยเกิดขึ้น</blockquote><p>และ reconcile ไม่ใช่เรื่องความเชื่อใจเทคโนโลยี แต่เป็นข้อกำหนด เป็นเงื่อนไขในการควบคุม การตรวจสอบความถูกต้องของข้อมูล ให้เป็นไปตามมาตรฐานที่ธนาคารกำหนด โดยต้องพิสูจน์ความครบถ้วนของข้อมูลได้ ไม่ใช่แค่เชื่อว่าครบ</p><p>ระบบโอนเงินก็ทำงานถูกต้อง แต่ตอนสิ้นวัน ในทุกธนาคารก็ยังต้องทำ settlement/reconcile กันอยู่ดี ดังนั้น near real-time / real-time channel มีไว้เพื่อความพร้อมในการใช้งาน ส่วน EOD reconcile มีไว้เพื่อความถูกต้องครบถ้วนสมบูรณ์ มันคนละหน้าที่กัน ไม่ได้มีไว้แทนกันค่ะ</p><p>ขอปิดบทความนี้ด้วย ประโยค auditor สุดๆ นะคะ<br>“trust, but verify”</p><p>ทีมคุณเคยโดนคำถามแบบนี้ไหมคะ แล้วตอบว่าอะไรบ้างคะ?</p>
+<!-- CONTENT:END -->
     </div>
     <div class="a-foot">
       บทความนี้เผยแพร่ครั้งแรกบน <a href="https://medium.com/@kimwannachar./%E0%B8%97%E0%B8%B3%E0%B9%84%E0%B8%A1%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B9%80%E0%B8%8A%E0%B8%B7%E0%B9%88%E0%B8%AD-kafka-%E0%B9%84%E0%B8%9B%E0%B9%80%E0%B8%A5%E0%B8%A2-55619a1dc993" target="_blank" rel="noopener">Medium</a>
     </div>
+    <section class="a-end" aria-label="หลังอ่านจบ">
+      <p>ถ้าเรื่องนี้ตรงกับประสบการณ์ของคุณ หรือคุณเห็นต่าง <a href="mailto:kimwannachar@gmail.com?subject=%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%20%E2%80%9C%E0%B8%97%E0%B8%B3%E0%B9%84%E0%B8%A1%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B9%80%E0%B8%8A%E0%B8%B7%E0%B9%88%E0%B8%AD%20Kafka%20%E0%B9%84%E0%B8%9B%E0%B9%80%E0%B8%A5%E0%B8%A2%3F%E2%80%9D">ตอบกลับทางอีเมล</a>ได้เลยค่ะ ฉันอ่านทุกฉบับ</p>
+      <p class="a-share"><span class="a-label">แชร์</span><a href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.wannachar.com%2Farticles%2Fkafka%2F" target="_blank" rel="noopener">LINE</a> · <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.wannachar.com%2Farticles%2Fkafka%2F" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.threads.net/intent/post?text=%E2%80%9C%E0%B8%97%E0%B8%B3%E0%B9%84%E0%B8%A1%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B9%80%E0%B8%8A%E0%B8%B7%E0%B9%88%E0%B8%AD%20Kafka%20%E0%B9%84%E0%B8%9B%E0%B9%80%E0%B8%A5%E0%B8%A2%3F%E2%80%9D%20https%3A%2F%2Fwww.wannachar.com%2Farticles%2Fkafka%2F" target="_blank" rel="noopener">Threads</a> · <button type="button" data-copy="https://www.wannachar.com/articles/kafka/">คัดลอกลิงก์</button></p>
+      <div class="a-author">
+        <img src="/kim-avatar.png" alt="" width="56" height="56" loading="lazy">
+        <p><b>วรรณชา</b> IT Platform Lead ที่ทำระบบมากว่า 20 ปี เขียนเรื่องระบบ คน และชีวิต<br>
+        <a href="mailto:kimwannachar@gmail.com?subject=%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%88%E0%B8%94%E0%B8%AB%E0%B8%A1%E0%B8%B2%E0%B8%A2%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%A7%E0%B8%A3%E0%B8%A3%E0%B8%93%E0%B8%8A%E0%B8%B2&amp;body=%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%9A%E0%B8%97%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%AD%E0%B8%B5%E0%B9%80%E0%B8%A1%E0%B8%A5%E0%B8%84%E0%B9%88%E0%B8%B0/%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A">รับบทความใหม่ทางอีเมล</a> · <a href="https://www.threads.com/@kimwannachar?hl=th" target="_blank" rel="noopener">Threads</a> · <a href="https://www.linkedin.com/in/kimwannachar/" target="_blank" rel="noopener">LinkedIn</a> · <a href="/feed.xml">RSS</a></p>
+      </div>
+    <div class="a-next">
+      <span class="a-label">อ่านต่อ</span>
+      <ul>
+        <li><a href="/articles/design-audit-log/">System Design — Audit Log</a></li>
+        <li><a href="/articles/frugal-ai/">Frugal AI</a></li>
+      </ul>
+    </div>
+    </section>
+
   </article>
 </main>
 
 <footer>
   <div class="wrap foot-inner">
-    <span>© 2026 Kim Wannachar</span>
-    <a href="/">wannachar.com</a>
+    <div class="foot-links">
+      <a href="https://medium.com/@kimwannachar." target="_blank" rel="noopener">Medium</a>
+      <a href="https://www.facebook.com/wannachar.sujindawat" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.threads.com/@kimwannachar?hl=th" target="_blank" rel="noopener">Threads</a>
+      <a href="https://www.linkedin.com/in/kimwannachar/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:kimwannachar@gmail.com">Email</a>
+      <a href="/feed.xml">RSS</a>
+    </div>
+    <a href="/">© 2026 Kim Wannachar · wannachar.com</a>
   </div>
 </footer>
-
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var done=function(){b.textContent='คัดลอกแล้ว';setTimeout(function(){b.textContent='คัดลอกลิงก์'},2000)};
+    if(navigator.clipboard){navigator.clipboard.writeText(b.dataset.copy).then(done)}
+    else{window.prompt('คัดลอกลิงก์นี้',b.dataset.copy)}
+  });
+});
+</script>
 </body>
 </html>

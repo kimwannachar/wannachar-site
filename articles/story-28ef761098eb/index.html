@@ -39,6 +39,7 @@
   .a-tag{font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
     color:var(--navy-soft)}
   .a-tag.mind{color:#B0728C}
+  .a-tag.life{color:#4F7A5E}
   h1{font-family:'Trirong',serif;font-size:clamp(1.6rem,4.4vw,2.3rem);line-height:1.55;
     font-weight:400;color:var(--navy-deep);margin:12px 0 14px}
   .a-meta{font-family:'Trirong',serif;font-style:italic;font-size:.9rem;color:var(--navy-soft)}
@@ -69,8 +70,26 @@
   .a-journal-mark{color:#B8955A;letter-spacing:.3em;white-space:nowrap;padding-top:2px}
   .a-journal b{color:var(--navy-deep);font-weight:500}
   .a-journal a{color:var(--navy-deep);text-decoration:underline;text-decoration-color:#B8955A;text-underline-offset:3px}
+  .a-end{margin-top:40px;font-size:.95rem;color:var(--navy-soft);line-height:1.8}
+  .a-end p{margin:0 0 14px}
+  .a-end a,.a-end button{color:var(--navy-deep);text-decoration:underline;
+    text-decoration-color:var(--pink-deep);text-underline-offset:3px}
+  .a-end button{font:inherit;background:none;border:0;padding:0;cursor:pointer}
+  .a-label{font-family:'Trirong',serif;font-style:italic;color:var(--navy-soft);margin-right:6px}
+  .a-share a,.a-share button{margin:0 4px}
+  .a-author{display:flex;gap:16px;align-items:flex-start;margin-top:36px;padding-top:24px;
+    border-top:1px solid var(--line)}
+  .a-author img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
+  .a-author b{color:var(--navy-deep);font-weight:500}
+  .a-next{margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+  .a-next ul{list-style:none;margin:6px 0 0;padding:0}
+  .a-next li{margin:6px 0}
+  .a-next a{text-decoration:none;font-family:'Trirong',serif;font-size:1.05rem}
+  .a-next a:hover{text-decoration:underline;text-decoration-color:var(--pink-deep)}
+  .a-next small{color:var(--navy-soft);margin-left:6px}
   footer{border-top:1px solid var(--line);padding:36px 0;background:var(--navy-deep);color:#EFE6EA}
   .foot-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.85rem}
+  .foot-links{display:flex;gap:18px;flex-wrap:wrap}
   .foot-inner a{color:#EFE6EA;text-decoration:none}
   .foot-inner a:hover{text-decoration:underline;color:var(--pink)}
 </style>
@@ -80,7 +99,7 @@
 <nav>
   <div class="wrap nav-inner">
     <a class="logo" href="/">Kim <span>Wannachar</span></a>
-    <a class="back" href="/#articles">← บทความทั้งหมด</a>
+    <a class="back" href="/articles/">← บทความทั้งหมด</a>
   </div>
 </nav>
 
@@ -92,11 +111,29 @@
       <div class="a-meta">ก.ย. 2023</div>
     </div>
     <div class="content">
+<!-- CONTENT:START -->
 <hr><p>Controlling your dopamine for focus</p><p>ตั้งแต่ covid ได้เข้ามาเปลี่ยนแปลงวิถีชีวิตเรา มีหลายสิ่งได้เปลี่ยนการทำงานของเราตลอดไป เช่น บางคนสามารถคบซ้อน ประชุมออนไลน์พร้อมกัน 2–3 ประชุม, หลายคนสามารถรับสายโทรศัพท์ในขณะปิดไมค์ประชุมออนไลน์ และอย่างน้อยที่สุด เราสามารถตอบแชทที่เราคิดว่าด่วน ในขณะประชุมออนไลน์ได้ด้วย</p><p>และที่โหดร้ายที่สุด คือ การที่เราเข้า office ไปเจอทีมแต่เรายังต้องประชุมออนไลน์กับทีมอื่น หรือทีมเราเองอีกกึ่งหนึ่งที่ไม่สะดวกเข้า office</p><p>เราจะหัวหมุนไปกับความวุ่นวายประมาณนี้จนหมดวัน และเราก็จะมาเริ่มทำงานที่ต้องใช้สมาธิหลังจากหมดประชุมออนไลน์ไปแล้วตอนสิ้นวัน หรือต้องรีบตื่นแต่เช้าเป็นพิเศษเพื่อมาสะสางงานที่ต้องใช้สมาธิกับตัวเองก่อนที่ทุกคนจะตื่นมาเร่ิมงาน</p><p>พอรู้ตัวอีกครั้ง เราอาจจะเริ่มรู้สึกว่า พลังในการจดจ่อของเราเหือดหายไป เกริ่นหาแนวร่วมมายืดยาว จริงแล้วอยากจะชวนเพิ่ม และควบคุม dopamine ที่ช่วยให้เรามีพลังในการจดจ่อมากขึ้นค่ะ</p><blockquote>Dopamine คือ สารเคมีในสมองที่สำคัญมากในการช่วยควบคุมอารมณ์ความรู้สึก และที่จะเล่าในบทความนี้ คือ ช่วยเรื่องของสมาธิจดจ่อ (อ่านเพิ่มเติมได้ใน reference ด้านล่างนะคะ)</blockquote><p>จากที่เราฟัง <a href="https://med.stanford.edu/profiles/andrew-huberman">Andrew D. Huberman American neuroscientist</a> มา สรุปได้ว่า<br>1. Dopamine ช่วยในการทำให้เรามีการจดจ่อได้ดียิ่งขึ้น<br>2. อย่าพยายามเพิ่ม dopamine ในร่างกายด้วยการให้รางวัลกับตัวเอง เพราะสมองเราจะชินกับรางวัลเดิมๆ และต้องการรางวัลใหญ่ขึ้นๆ การทำให้ได้ dopamine มาด้วยวิธีนี้ไม่มั่นคง<br>3. ข่าวดีสำหรับคอชา หรือกาแฟ เพราะทั้งสองอย่างช่วยให้ dopamine คงอยู่ในร่างกายอย่างต่อเนื่องยาวนานขึ้น<br>4. การอาบน้ำเย็น หรือแช่น้ำเย็นจัด ทำให้ dopamine พุ่งขึ้นสูงปรี๊ด และคงอยู่ในร่างกายได้นานมากต่อเนื่องหลายชั่วโมง<br>5. การออกกำลังกาย และการมีเพศสัมพันธ์ สามารถเพิ่ม dopamine ได้ 2 เท่า<br>6. ลดการใช้ social media ระหว่างวัน เพราะมันลดพลังในการจดจ่อ ควรควบคุมจำนวนครั้งในเข้าไปดู อาจจะเช็คช่วงเที่ยงหนึ่งครั้ง บ่ายหนึ่งครั้ง ค่ำอีกหนึ่งครั้ง</p><p>คล้ายจะเป็นการบ่นสักครึ่งนึง มีประโยชน์อีกครึ่งนึง<br>ขอบคุณค่ะ</p><p>reference : <br><a href="https://thestandard.co/podcast/top-to-toe-ep31/">https://thestandard.co/podcast/top-to-toe-ep31/</a><br><a href="https://www.scimath.org/article-science/item/3345-2013-02-08-06-46-54">https://www.scimath.org/article-science/item/3345-2013-02-08-06-46-54</a><br><a href="https://youtu.be/QmOF0crdyRU?si=bP83VRk0yHwIALOl">https://youtu.be/QmOF0crdyRU?si=bP83VRk0yHwIALOl</a></p>
+<!-- CONTENT:END -->
     </div>
     <div class="a-foot">
       บทความนี้เผยแพร่ครั้งแรกบน <a href="https://medium.com/@kimwannachar./---------------------------28ef761098eb" target="_blank" rel="noopener">Medium</a>
     </div>
+    <section class="a-end" aria-label="หลังอ่านจบ">
+      <p>ถ้าเรื่องนี้ตรงกับประสบการณ์ของคุณ หรือคุณเห็นต่าง <a href="mailto:kimwannachar@gmail.com?subject=%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%20%E0%B8%84%E0%B8%A7%E0%B8%9A%E0%B8%84%E0%B8%B8%E0%B8%A1%E0%B9%82%E0%B8%94%E0%B8%9E%E0%B8%B2%E0%B8%A1%E0%B8%B5%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%B4%E0%B9%88%E0%B8%A1%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%88%E0%B8%94%E0%B8%88%E0%B9%88%E0%B8%AD">ตอบกลับทางอีเมล</a>ได้เลยค่ะ ฉันอ่านทุกฉบับ</p>
+      <p class="a-share"><span class="a-label">แชร์</span><a href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.wannachar.com%2Farticles%2Fstory-28ef761098eb%2F" target="_blank" rel="noopener">LINE</a> · <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.wannachar.com%2Farticles%2Fstory-28ef761098eb%2F" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.threads.net/intent/post?text=%E0%B8%84%E0%B8%A7%E0%B8%9A%E0%B8%84%E0%B8%B8%E0%B8%A1%E0%B9%82%E0%B8%94%E0%B8%9E%E0%B8%B2%E0%B8%A1%E0%B8%B5%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%B4%E0%B9%88%E0%B8%A1%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%88%E0%B8%94%E0%B8%88%E0%B9%88%E0%B8%AD%20https%3A%2F%2Fwww.wannachar.com%2Farticles%2Fstory-28ef761098eb%2F" target="_blank" rel="noopener">Threads</a> · <button type="button" data-copy="https://www.wannachar.com/articles/story-28ef761098eb/">คัดลอกลิงก์</button></p>
+      <div class="a-author">
+        <img src="/kim-avatar.png" alt="" width="56" height="56" loading="lazy">
+        <p><b>วรรณชา</b> IT Platform Lead ที่ทำระบบมากว่า 20 ปี เขียนเรื่องระบบ คน และชีวิต<br>
+        <a href="mailto:kimwannachar@gmail.com?subject=%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%88%E0%B8%94%E0%B8%AB%E0%B8%A1%E0%B8%B2%E0%B8%A2%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%A7%E0%B8%A3%E0%B8%A3%E0%B8%93%E0%B8%8A%E0%B8%B2&amp;body=%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%9A%E0%B8%97%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%AD%E0%B8%B5%E0%B9%80%E0%B8%A1%E0%B8%A5%E0%B8%84%E0%B9%88%E0%B8%B0/%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A">รับบทความใหม่ทางอีเมล</a> · <a href="https://www.threads.com/@kimwannachar?hl=th" target="_blank" rel="noopener">Threads</a> · <a href="https://www.linkedin.com/in/kimwannachar/" target="_blank" rel="noopener">LinkedIn</a> · <a href="/feed.xml">RSS</a></p>
+      </div>
+    <div class="a-next">
+      <span class="a-label">อ่านต่อ</span>
+      <ul>
+        <li><a href="/articles/24/">เมื่อคุณมีเวลาอ่อนแอเพียง 24 ชั่วโมง</a></li>
+        <li><a href="/articles/story-5a2bbcaa5929/">นอนไม่หลับ..มาแก้ที่ปลายเหตุ</a></li>
+      </ul>
+    </div>
+    </section>
     <aside class="a-journal">
       <span class="a-journal-mark">☼ ☾</span>
       <div><b>Morning &amp; Night</b> — สมุดบันทึกวันละสองบรรทัด ที่ฉันทำขึ้นเพื่อให้คุณเห็น ‘คุณ’ ชัดขึ้น <a href="/journal/">ดูข้างในเล่ม →</a></div>
@@ -106,10 +143,25 @@
 
 <footer>
   <div class="wrap foot-inner">
-    <span>© 2026 Kim Wannachar</span>
-    <a href="/">wannachar.com</a>
+    <div class="foot-links">
+      <a href="https://medium.com/@kimwannachar." target="_blank" rel="noopener">Medium</a>
+      <a href="https://www.facebook.com/wannachar.sujindawat" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.threads.com/@kimwannachar?hl=th" target="_blank" rel="noopener">Threads</a>
+      <a href="https://www.linkedin.com/in/kimwannachar/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:kimwannachar@gmail.com">Email</a>
+      <a href="/feed.xml">RSS</a>
+    </div>
+    <a href="/">© 2026 Kim Wannachar · wannachar.com</a>
   </div>
 </footer>
-
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var done=function(){b.textContent='คัดลอกแล้ว';setTimeout(function(){b.textContent='คัดลอกลิงก์'},2000)};
+    if(navigator.clipboard){navigator.clipboard.writeText(b.dataset.copy).then(done)}
+    else{window.prompt('คัดลอกลิงก์นี้',b.dataset.copy)}
+  });
+});
+</script>
 </body>
 </html>

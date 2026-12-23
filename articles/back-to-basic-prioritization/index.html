@@ -39,6 +39,7 @@
   .a-tag{font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
     color:var(--navy-soft)}
   .a-tag.mind{color:#B0728C}
+  .a-tag.life{color:#4F7A5E}
   h1{font-family:'Trirong',serif;font-size:clamp(1.6rem,4.4vw,2.3rem);line-height:1.55;
     font-weight:400;color:var(--navy-deep);margin:12px 0 14px}
   .a-meta{font-family:'Trirong',serif;font-style:italic;font-size:.9rem;color:var(--navy-soft)}
@@ -65,8 +66,30 @@
   .a-foot{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);
     font-size:.88rem;color:var(--navy-soft)}
   .a-foot a{color:var(--navy-deep)}
+  .a-journal{display:flex;gap:14px;align-items:flex-start;margin-top:48px;padding:22px 24px;border:1px solid var(--line);background:#fff;font-size:.95rem;color:var(--navy-soft);line-height:1.75}
+  .a-journal-mark{color:#B8955A;letter-spacing:.3em;white-space:nowrap;padding-top:2px}
+  .a-journal b{color:var(--navy-deep);font-weight:500}
+  .a-journal a{color:var(--navy-deep);text-decoration:underline;text-decoration-color:#B8955A;text-underline-offset:3px}
+  .a-end{margin-top:40px;font-size:.95rem;color:var(--navy-soft);line-height:1.8}
+  .a-end p{margin:0 0 14px}
+  .a-end a,.a-end button{color:var(--navy-deep);text-decoration:underline;
+    text-decoration-color:var(--pink-deep);text-underline-offset:3px}
+  .a-end button{font:inherit;background:none;border:0;padding:0;cursor:pointer}
+  .a-label{font-family:'Trirong',serif;font-style:italic;color:var(--navy-soft);margin-right:6px}
+  .a-share a,.a-share button{margin:0 4px}
+  .a-author{display:flex;gap:16px;align-items:flex-start;margin-top:36px;padding-top:24px;
+    border-top:1px solid var(--line)}
+  .a-author img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
+  .a-author b{color:var(--navy-deep);font-weight:500}
+  .a-next{margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+  .a-next ul{list-style:none;margin:6px 0 0;padding:0}
+  .a-next li{margin:6px 0}
+  .a-next a{text-decoration:none;font-family:'Trirong',serif;font-size:1.05rem}
+  .a-next a:hover{text-decoration:underline;text-decoration-color:var(--pink-deep)}
+  .a-next small{color:var(--navy-soft);margin-left:6px}
   footer{border-top:1px solid var(--line);padding:36px 0;background:var(--navy-deep);color:#EFE6EA}
   .foot-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.85rem}
+  .foot-links{display:flex;gap:18px;flex-wrap:wrap}
   .foot-inner a{color:#EFE6EA;text-decoration:none}
   .foot-inner a:hover{text-decoration:underline;color:var(--pink)}
 </style>
@@ -76,7 +99,7 @@
 <nav>
   <div class="wrap nav-inner">
     <a class="logo" href="/">Kim <span>Wannachar</span></a>
-    <a class="back" href="/#articles">← บทความทั้งหมด</a>
+    <a class="back" href="/articles/">← บทความทั้งหมด</a>
   </div>
 </nav>
 
@@ -88,20 +111,54 @@
       <div class="a-meta">ธ.ค. 2024</div>
     </div>
     <div class="content">
+<!-- CONTENT:START -->
 <hr><p>การจัดลำดับความสำคัญ นั้น สำคัญ</p><figure><img src="img-1.png" alt=""><figcaption>Copy and drawing from original (The Eisenhower Decision Matrix) by kimwannachar</figcaption></figure><p>ช่วงนี้เราได้สังเกตุเห็นน้องในทีมคนนึงค่ะ น้องเค้าหัวฟูวุ่นวายไปหมด เลยเข้าไปใกล้ๆ และดูแลเค้าหน่อยนึงค่ะ ก็พบว่าการจัดการ task งานของน้อง แบบที่ว่า มองปราดเดียวก็ชัดเลย คือ น้องอยากทำทุกงาน ที่ไหลเข้ามาใน squad team และไม่ใช่ว่าจะทำแค่พอเสร็จซะด้วย น้องเป็นคนละเอียดละออเนี้ยบๆ เลยค่ะ หยิบชิ้นไหนมาก็จะต้องว่ายดำลงไปงมลึกถึงก้นสระ ทีนี้งานก็เลยกองเต็มหน้าตักหมุนไปหมุนมาจนน้องหัวฟูไปหมด</p><p>จังหวะนี้ต้องหยิบเอา ‘The Eisenhower Decision Matrix’ ออกมาเล่าค่ะ</p><p><strong>The Eisenhower Decision Matrix หรือ Eisenhower Matrix </strong><br>เป็นเครื่องมือสำหรับการจัดลำดับความสำคัญของงาน และการบริหารเวลา โดยแบ่งงานต่าง ๆ ออกเป็น 4 ช่อง <strong>ตามระดับ ความเร่งด่วน (Urgency) และ ความสำคัญ (Importance)</strong> ซึ่งจะช่วยให้เราตัดสินใจได้คมชัดขึ้นว่าจะทำงานชิ้นไหนก่อน หรือควรจัดการอย่างไรกับงานแต่ละประเภท</p><p>เครื่องมือนี้ตั้งชื่อตาม <strong>Dwight D. Eisenhower</strong> ประธานาธิบดีคนที่ 34 ของสหรัฐอเมริกา ผู้ซึ่งใช้หลักการนี้ในการตัดสินใจและบริหารจัดการเวลาในชีวิตและหน้าที่การงานของเขา</p><p><strong>วิธีการใช้ Eisenhower Matrix</strong><br>อ้างอิงจากรูปด้านบนของบทความ มีการแบ่งพื้นที่ขอบเขตออกเป็น 4 ช่องนะคะ เราจะเล่าขอบเขตของงาน ในแต่ละช่องกันค่ะ ว่ามีความหมายอย่างไรบ้าง</p><p><strong>ช่องที่ 1 งานสำคัญ และเร่งด่วน (Do)</strong><br>เป็นงานที่ต้องทำทันที รอไม่ได้ ใครก็ทำแทนเราไม่ได้ด้วย</p><p><strong>ช่องที่ 2 งานสำคัญ แต่ไม่เร่งด่วน (Decide)</strong><br>เป็นงานที่มีความสำคัญ แต่สามารถวางแผนจัดการได้ในภายหลัง</p><p><strong>ช่องที่ 3 งานไม่สำคัญ แต่เร่งด่วน (Delegate)</strong><br>งานที่มีความเร่งด่วน แต่ไม่ได้มีความสำคัญ สามารถมอบหมายให้คนอื่นช่วยทำได้</p><p><strong>ช่องที่ 4 งานไม่สำคัญ และไม่เร่งด่วน (Delete)</strong><br>งานที่ไม่สำคัญ และยังไม่เร่งด่วนอีกด้วย ควรเลี่ยง หรือตัดทิ้งออกไปเลยค่ะ</p><p>สำหรับใครที่มักเจอปัญหางานเยอะ งานแยะ อยากทำทุกงานที่เข้ามา หัวหมุนหัวฟูไปหมด อยากให้ลองใช้เครื่องมือ Eisenhower Matrix ไปจัดลำดับความสำคัญของงานในมือดูนะคะ แล้วเราอาจจะพบว่า การจดจ่อกับงานที่สำคัญ และเร่งด่วน จะทำให้เราจัดการงาน และเวลาได้ดีขึ้นค่ะ</p><p>ขอให้ทุกคนสนุกกับการอ่านค่ะ</p>
+<!-- CONTENT:END -->
     </div>
     <div class="a-foot">
       บทความนี้เผยแพร่ครั้งแรกบน <a href="https://medium.com/@kimwannachar./back-to-basic---prioritization-514947d6bf50" target="_blank" rel="noopener">Medium</a>
     </div>
+    <section class="a-end" aria-label="หลังอ่านจบ">
+      <p>ถ้าเรื่องนี้ตรงกับประสบการณ์ของคุณ หรือคุณเห็นต่าง <a href="mailto:kimwannachar@gmail.com?subject=%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%20back%20to%20basic%20~%20prioritization">ตอบกลับทางอีเมล</a>ได้เลยค่ะ ฉันอ่านทุกฉบับ</p>
+      <p class="a-share"><span class="a-label">แชร์</span><a href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.wannachar.com%2Farticles%2Fback-to-basic-prioritization%2F" target="_blank" rel="noopener">LINE</a> · <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.wannachar.com%2Farticles%2Fback-to-basic-prioritization%2F" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.threads.net/intent/post?text=back%20to%20basic%20~%20prioritization%20https%3A%2F%2Fwww.wannachar.com%2Farticles%2Fback-to-basic-prioritization%2F" target="_blank" rel="noopener">Threads</a> · <button type="button" data-copy="https://www.wannachar.com/articles/back-to-basic-prioritization/">คัดลอกลิงก์</button></p>
+      <div class="a-author">
+        <img src="/kim-avatar.png" alt="" width="56" height="56" loading="lazy">
+        <p><b>วรรณชา</b> IT Platform Lead ที่ทำระบบมากว่า 20 ปี เขียนเรื่องระบบ คน และชีวิต<br>
+        <a href="mailto:kimwannachar@gmail.com?subject=%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%88%E0%B8%94%E0%B8%AB%E0%B8%A1%E0%B8%B2%E0%B8%A2%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%A7%E0%B8%A3%E0%B8%A3%E0%B8%93%E0%B8%8A%E0%B8%B2&amp;body=%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%9A%E0%B8%97%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%AD%E0%B8%B5%E0%B9%80%E0%B8%A1%E0%B8%A5%E0%B8%84%E0%B9%88%E0%B8%B0/%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A">รับบทความใหม่ทางอีเมล</a> · <a href="https://www.threads.com/@kimwannachar?hl=th" target="_blank" rel="noopener">Threads</a> · <a href="https://www.linkedin.com/in/kimwannachar/" target="_blank" rel="noopener">LinkedIn</a> · <a href="/feed.xml">RSS</a></p>
+      </div>
+    <div class="a-next">
+      <span class="a-label">อ่านต่อ</span>
+      <ul>
+        <li><a href="/articles/book-software-architecture-patterns/">Book 'Software Architecture Patterns'</a></li>
+        <li><a href="/articles/protect-race-condition/">protect ‘race condition’</a></li>
+      </ul>
+    </div>
+    </section>
+
   </article>
 </main>
 
 <footer>
   <div class="wrap foot-inner">
-    <span>© 2026 Kim Wannachar</span>
-    <a href="/">wannachar.com</a>
+    <div class="foot-links">
+      <a href="https://medium.com/@kimwannachar." target="_blank" rel="noopener">Medium</a>
+      <a href="https://www.facebook.com/wannachar.sujindawat" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.threads.com/@kimwannachar?hl=th" target="_blank" rel="noopener">Threads</a>
+      <a href="https://www.linkedin.com/in/kimwannachar/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:kimwannachar@gmail.com">Email</a>
+      <a href="/feed.xml">RSS</a>
+    </div>
+    <a href="/">© 2026 Kim Wannachar · wannachar.com</a>
   </div>
 </footer>
-
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var done=function(){b.textContent='คัดลอกแล้ว';setTimeout(function(){b.textContent='คัดลอกลิงก์'},2000)};
+    if(navigator.clipboard){navigator.clipboard.writeText(b.dataset.copy).then(done)}
+    else{window.prompt('คัดลอกลิงก์นี้',b.dataset.copy)}
+  });
+});
+</script>
 </body>
 </html>

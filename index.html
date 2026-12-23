@@ -160,6 +160,9 @@
   .card .kind{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--navy-soft)}
   .card h3{font-weight:500;font-size:1.12rem;margin:12px 0 8px;color:var(--navy-deep)}
   .card p{color:var(--navy-soft);font-size:.92rem}
+  .card .card-link{margin-top:14px}
+  .card .card-link a,.about-en{color:var(--navy-deep);font-weight:500;text-decoration:underline;
+    text-decoration-color:var(--pink-deep);text-underline-offset:3px}
 
   /* ---------- about ---------- */
   .about-grid{display:grid;grid-template-columns:170px 1fr;gap:44px;align-items:start}
@@ -174,7 +177,7 @@
   /* ---------- footer ---------- */
   footer{border-top:1px solid var(--line);padding:44px 0;background:var(--navy-deep);color:#EFE6EA}
   .foot-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
-  .foot-links{display:flex;gap:24px;font-size:.9rem}
+  .foot-links{display:flex;gap:24px;flex-wrap:wrap;font-size:.9rem}
   .foot-links a:hover{text-decoration:underline;color:var(--pink)}
   .foot-note{font-size:.82rem;opacity:.7}
 
@@ -202,7 +205,7 @@
         <a href="#series">ซีรีส์</a>
         <a href="/decks/">mySharing</a>
         <a href="/journal/">Morning &amp; Night</a>
-        <a href="/en/about/" hreflang="en" lang="en">About Me</a>
+        <a href="#about">เกี่ยวกับฉัน</a>
       </div>
     </div>
   </div>
@@ -330,14 +333,15 @@
         <p>system design ฉบับสนามจริง ที่มีทั้งข้อจำกัด การเมือง และ deadline อยู่ในสมการ
            </p>
       </div>
-      <div class="card" style="--card-accent:var(--sage)">
-        <span class="kind">กำลังจะมา</span>
+      <div class="card" id="letter" style="--card-accent:var(--sage)">
+        <span class="kind">จดหมาย · เปิดรับแล้ว</span>
         <h3>จดหมายจากวรรณชา</h3>
-        <p>ฉันจะเขียนถึงสิ่งที่ได้เรียนรู้ — จากระบบที่กำลังสร้าง จากคนที่ได้ทำงานด้วย และจากหนังสือที่กำลังอ่าน ไม่มีสแปม ไม่ขายของ มีแต่สิ่งที่อยากเล่าให้เพื่อนฟัง เปิดให้สมัครเร็วๆ นี้ค่ะ
+        <p>ฉันจะเขียนถึงสิ่งที่ได้เรียนรู้ — จากระบบที่กำลังสร้าง จากคนที่ได้ทำงานด้วย และจากหนังสือที่กำลังอ่าน ไม่มีสแปม ไม่ขายของ มีแต่สิ่งที่อยากเล่าให้เพื่อนฟัง
            </p>
+        <p class="card-link"><a href="mailto:kimwannachar@gmail.com?subject=%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%88%E0%B8%94%E0%B8%AB%E0%B8%A1%E0%B8%B2%E0%B8%A2%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%A7%E0%B8%A3%E0%B8%A3%E0%B8%93%E0%B8%8A%E0%B8%B2&amp;body=%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%9A%E0%B8%97%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%AD%E0%B8%B5%E0%B9%80%E0%B8%A1%E0%B8%A5%E0%B8%84%E0%B9%88%E0%B8%B0/%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A">สมัครรับทางอีเมล →</a></p>
       </div>
       <a class="card" href="/journal/" style="--card-accent:#B8955A;display:block">
-        <span class="kind">สมุดบันทึก · เปิดจองล็อตแรก</span>
+        <span class="kind">สมุดบันทึก · ลงชื่อรอล็อตสอง</span>
         <h3>Morning &amp; Night</h3>
         <p>วันละสองบรรทัด หนึ่งบรรทัดก่อนเปิดวัน หนึ่งบรรทัดก่อนปิดวัน ใช้ได้หนึ่งปีโดยไม่ระบุวันที่ —
            เล่มนี้ออกแบบมาเพื่อให้คุณเห็น ‘คุณ’ ชัดขึ้น
@@ -367,6 +371,7 @@
       <p class="quiet"><em>เทคโนโลยีเปลี่ยนทุกวัน แต่คนกับระบบแทบไม่เคยเปลี่ยน —
       และนั่นคือเหตุผลที่เว็บนี้มีอยู่</em>
       </p>
+      <p class="quiet"><a class="about-en" href="/en/about/" hreflang="en" lang="en">About me in English →</a></p>
     </div>
   </div>
 </section>
@@ -380,6 +385,7 @@
       <a href="https://www.linkedin.com/in/kimwannachar/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="mailto:kimwannachar@gmail.com">Email</a>
       <a href="/journal/">Morning &amp; Night</a>
+      <a href="/feed.xml">RSS</a>
     </div>
     <span class="foot-note">อ่านให้ลึก เขียนให้เข้าใจ 🌿 · © Kim Wannachar · wannachar.com</span>
   </div>

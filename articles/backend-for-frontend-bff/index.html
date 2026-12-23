@@ -39,6 +39,7 @@
   .a-tag{font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
     color:var(--navy-soft)}
   .a-tag.mind{color:#B0728C}
+  .a-tag.life{color:#4F7A5E}
   h1{font-family:'Trirong',serif;font-size:clamp(1.6rem,4.4vw,2.3rem);line-height:1.55;
     font-weight:400;color:var(--navy-deep);margin:12px 0 14px}
   .a-meta{font-family:'Trirong',serif;font-style:italic;font-size:.9rem;color:var(--navy-soft)}
@@ -65,8 +66,30 @@
   .a-foot{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);
     font-size:.88rem;color:var(--navy-soft)}
   .a-foot a{color:var(--navy-deep)}
+  .a-journal{display:flex;gap:14px;align-items:flex-start;margin-top:48px;padding:22px 24px;border:1px solid var(--line);background:#fff;font-size:.95rem;color:var(--navy-soft);line-height:1.75}
+  .a-journal-mark{color:#B8955A;letter-spacing:.3em;white-space:nowrap;padding-top:2px}
+  .a-journal b{color:var(--navy-deep);font-weight:500}
+  .a-journal a{color:var(--navy-deep);text-decoration:underline;text-decoration-color:#B8955A;text-underline-offset:3px}
+  .a-end{margin-top:40px;font-size:.95rem;color:var(--navy-soft);line-height:1.8}
+  .a-end p{margin:0 0 14px}
+  .a-end a,.a-end button{color:var(--navy-deep);text-decoration:underline;
+    text-decoration-color:var(--pink-deep);text-underline-offset:3px}
+  .a-end button{font:inherit;background:none;border:0;padding:0;cursor:pointer}
+  .a-label{font-family:'Trirong',serif;font-style:italic;color:var(--navy-soft);margin-right:6px}
+  .a-share a,.a-share button{margin:0 4px}
+  .a-author{display:flex;gap:16px;align-items:flex-start;margin-top:36px;padding-top:24px;
+    border-top:1px solid var(--line)}
+  .a-author img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
+  .a-author b{color:var(--navy-deep);font-weight:500}
+  .a-next{margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+  .a-next ul{list-style:none;margin:6px 0 0;padding:0}
+  .a-next li{margin:6px 0}
+  .a-next a{text-decoration:none;font-family:'Trirong',serif;font-size:1.05rem}
+  .a-next a:hover{text-decoration:underline;text-decoration-color:var(--pink-deep)}
+  .a-next small{color:var(--navy-soft);margin-left:6px}
   footer{border-top:1px solid var(--line);padding:36px 0;background:var(--navy-deep);color:#EFE6EA}
   .foot-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.85rem}
+  .foot-links{display:flex;gap:18px;flex-wrap:wrap}
   .foot-inner a{color:#EFE6EA;text-decoration:none}
   .foot-inner a:hover{text-decoration:underline;color:var(--pink)}
 </style>
@@ -76,7 +99,7 @@
 <nav>
   <div class="wrap nav-inner">
     <a class="logo" href="/">Kim <span>Wannachar</span></a>
-    <a class="back" href="/#articles">← บทความทั้งหมด</a>
+    <a class="back" href="/articles/">← บทความทั้งหมด</a>
   </div>
 </nav>
 
@@ -88,20 +111,54 @@
       <div class="a-meta">ก.พ. 2024</div>
     </div>
     <div class="content">
+<!-- CONTENT:START -->
 <p>เนื่องด้วย ขณะที่กิมเขียนบทความนี้ เป็นจังหวะชีวิตของกิมได้รับมอบหมายให้ทำ customer data integration platfom จึงไม่ได้ทำ application ที่เป็น customer touch point แต่เห็น application ต่างๆ ที่เป็นฝั่ง frontend ได้พูดถึงกันอย่างคึกคัก และนำมาใช้ในการ design architecture กัน ก็เลยเกิดความอยากเห็นอยากรู้ ว่า BFF นั้น คือ อะไร พิเศษอย่างไร มีข้อดี ข้อเสียอะไรบ้าง ก็เลยไปค้นๆ อ่านๆ คุยๆ มา และอยากเล่าให้คนที่ขี้สงสัยเหมือนกันได้รู้ด้วยจากบทความนี้ค่ะ</p><figure><img src="img-1.png" alt=""></figure><p><strong>BFF คือ อะไร<br></strong>Backend for Frontend เป็นการออกแบบ architecture รูปแบบหนึ่ง และจากการค้นไปเรื่อยของกิม ก็พบว่า คนที่เปิดตัว BFF ครั้งแรกให้ได้รู้จักกัน คือ Phil Calcdo at SoundCloud โดย concept ของการออกแบบนี้จะเป็นการเพิ่ม layer ในส่วนของ BFF มาคั่นกลางระหว่าง frontend กับ backend service ทำให้การรับส่งข้อมูลกันระหว่าง backend to frontend มีความเฉพาะเจาะจงมากขึ้น ซึ่งความเจาะจงนั้น เป็นการออกแบบให้เหมาะสมกับ frontend แต่ละ application เช่น web application, mobile application, web application on tablet/mobile เป็นต้น</p><p><strong>BFF พิเศษอย่างไร<em><br></em></strong>ด้วย design BFF architecture pattern นี้ มาตอบโจทย์ในเรื่องของการออกแบบ API ให้ frontend ได้นำของใช้ได้อย่างเฉพาะเจาะจงเหมาะสมกับแต่ละ application ที่มีความต้องการต่างกัน ไม่ว่าจะเป็นจำนวนของข้อมูล ข้อจำกัดในด้าน security และ network ของแต่ละ channel เอง ซึ่งความพิเศษ คือ การจัดส่งของใส่พานให้กับ frontend แบบ personalize frontend centric (อันนี้กิมแอบเลียนแบบ concept: personalize customer centric)</p><figure><img src="img-2.png" alt=""><figcaption>prepared by kimwannachar</figcaption></figure><p><strong>BFF มีข้อดีอะไร<br></strong>มีข้อดี 5 ข้อที่เป็นเหตุผลที่ BFF เป็นที่นิยมค่ะ<em> (เขียนเอาไว้ใน bff-pattern.com)</em><br>1. Adaptability to Platform Requirements: ทำให้ได้ของที่มีความเฉพาะเจาะจงในแต่ละ requirement ของ application ซึ่งในแต่ละ application ก็จะมี limitation ในการใช้งาน service backend ต่างกันออกไป เช่น รูปแบบของข้อมูล, รูปแบบในการ integration ระหว่าง backend/frontend หรือแม้กระทั่งในส่วนของ network และ security ในแต่ละ application ค่ะ</p><p>2. Decoupling of Concerns: การแยกกันระหว่างงาน frontend และ backend ทำให้เกิดความชัดเจนในการ develop (อันนี้แอบเห็นด้วยในมุมของการ manage team ที่แยกกันชัดระหว่าง frontend กับ backend developer ค่ะ ทีมก็ได้ทำของที่เข้ามือไปเลย งานก็ออกมาดีตามความถนัด)</p><p>3. Flexibility and Maintainability: พอมีการแยก layer ชัดแล้ว service ก็มีความเป็นอิสระ ทำให้ง่ายกับการประเมิน workload ทำให้ scale ได้อย่างแม่นยำ จะปรับปรุงเปลี่ยนแปลงก็มีผลกระทบกับ layer อื่นน้อยลงมากจากความที่ service มีอิสระในตัวเอง</p><p>4. Optimized Performance: จากที่เราเตรียมของให้เฉพาะเจาะจงกับ frontend แล้ว ก็ทำให้ผลประกอบการในการรับส่งของกันดีขึ้น ทำให้ performance ของระบบโดยรวม (E2E) ดีขึ้นนั่นเองค่ะ</p><p>5. Streamlined API Evolution: เมื่อ BFF ทำให้เกิดความคล่องตัวของ service ทีมพัฒนาของเราก็จะเกิดความคล่องตัวไปด้วย เอื้อให้เพิ่ม ลด ละ เลิก service ต่างๆ ได้ง่ายขึ้นค่ะ</p><p><strong>BFF มีข้อเสียอะไร<br></strong>แน่นอนว่า การเพิ่ม layer คือการเพิ่มงาน และจะต้องมีคนมา provide service ให้เฉพาะเจาะจงแต่ละ application รวมถึง maintenance ซึ่งตรงนี้ ความซับซ้อนก็จะเกิดขึ้นด้วยค่ะ</p><p>หวังว่าบทความนี้ จะทำหน้าที่ introduce BFF ได้อ่านสนุกเข้าใจง่ายค่ะ</p><p>ขอขอบคุณ แหล่งข้อมูลที่ทำให้เราได้เรียนรู้ไปในทุกวัน<br>Reference:<br><a href="https://bff-patterns.com/">https://bff-patterns.com</a></p><p><a href="https://www.somkiat.cc/backend-for-frontends/">https://www.somkiat.cc/backend-for-frontends/</a></p><p><a href="https://medium.com/@wsupajirakit/%E0%B9%83%E0%B8%AA%E0%B9%88%E0%B9%83%E0%B8%88%E0%B8%81%E0%B8%B1%E0%B8%9A-backend-for-frontend-bff-%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B8%A1%E0%B8%B2%E0%B8%81%E0%B8%82%E0%B8%B6%E0%B9%89%E0%B8%99-a0bc35025de0">https://medium.com/@wsupajirakit/%E0%B9%83%E0%B8%AA%E0%B9%88%E0%B9%83%E0%B8%88%E0%B8%81%E0%B8%B1%E0%B8%9A-backend-for-frontend-bff-%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B8%A1%E0%B8%B2%E0%B8%81%E0%B8%82%E0%B8%B6%E0%B9%89%E0%B8%99-a0bc35025de0</a></p>
+<!-- CONTENT:END -->
     </div>
     <div class="a-foot">
       บทความนี้เผยแพร่ครั้งแรกบน <a href="https://medium.com/@kimwannachar./backend-for-frontend-bff-18e6df72c0f8" target="_blank" rel="noopener">Medium</a>
     </div>
+    <section class="a-end" aria-label="หลังอ่านจบ">
+      <p>ถ้าเรื่องนี้ตรงกับประสบการณ์ของคุณ หรือคุณเห็นต่าง <a href="mailto:kimwannachar@gmail.com?subject=%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%20Backend%20for%20Frontend%20%28BFF%29">ตอบกลับทางอีเมล</a>ได้เลยค่ะ ฉันอ่านทุกฉบับ</p>
+      <p class="a-share"><span class="a-label">แชร์</span><a href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.wannachar.com%2Farticles%2Fbackend-for-frontend-bff%2F" target="_blank" rel="noopener">LINE</a> · <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.wannachar.com%2Farticles%2Fbackend-for-frontend-bff%2F" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.threads.net/intent/post?text=Backend%20for%20Frontend%20%28BFF%29%20https%3A%2F%2Fwww.wannachar.com%2Farticles%2Fbackend-for-frontend-bff%2F" target="_blank" rel="noopener">Threads</a> · <button type="button" data-copy="https://www.wannachar.com/articles/backend-for-frontend-bff/">คัดลอกลิงก์</button></p>
+      <div class="a-author">
+        <img src="/kim-avatar.png" alt="" width="56" height="56" loading="lazy">
+        <p><b>วรรณชา</b> IT Platform Lead ที่ทำระบบมากว่า 20 ปี เขียนเรื่องระบบ คน และชีวิต<br>
+        <a href="mailto:kimwannachar@gmail.com?subject=%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%88%E0%B8%94%E0%B8%AB%E0%B8%A1%E0%B8%B2%E0%B8%A2%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%A7%E0%B8%A3%E0%B8%A3%E0%B8%93%E0%B8%8A%E0%B8%B2&amp;body=%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%9A%E0%B8%97%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%AD%E0%B8%B5%E0%B9%80%E0%B8%A1%E0%B8%A5%E0%B8%84%E0%B9%88%E0%B8%B0/%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A">รับบทความใหม่ทางอีเมล</a> · <a href="https://www.threads.com/@kimwannachar?hl=th" target="_blank" rel="noopener">Threads</a> · <a href="https://www.linkedin.com/in/kimwannachar/" target="_blank" rel="noopener">LinkedIn</a> · <a href="/feed.xml">RSS</a></p>
+      </div>
+    <div class="a-next">
+      <span class="a-label">อ่านต่อ</span>
+      <ul>
+        <li><a href="/articles/back-to-basic-user-story/">back to basic ~ user story</a></li>
+        <li><a href="/articles/pci-dss/">ว้าวุ่นไปกับ PCI DSS</a></li>
+      </ul>
+    </div>
+    </section>
+
   </article>
 </main>
 
 <footer>
   <div class="wrap foot-inner">
-    <span>© 2026 Kim Wannachar</span>
-    <a href="/">wannachar.com</a>
+    <div class="foot-links">
+      <a href="https://medium.com/@kimwannachar." target="_blank" rel="noopener">Medium</a>
+      <a href="https://www.facebook.com/wannachar.sujindawat" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.threads.com/@kimwannachar?hl=th" target="_blank" rel="noopener">Threads</a>
+      <a href="https://www.linkedin.com/in/kimwannachar/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:kimwannachar@gmail.com">Email</a>
+      <a href="/feed.xml">RSS</a>
+    </div>
+    <a href="/">© 2026 Kim Wannachar · wannachar.com</a>
   </div>
 </footer>
-
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var done=function(){b.textContent='คัดลอกแล้ว';setTimeout(function(){b.textContent='คัดลอกลิงก์'},2000)};
+    if(navigator.clipboard){navigator.clipboard.writeText(b.dataset.copy).then(done)}
+    else{window.prompt('คัดลอกลิงก์นี้',b.dataset.copy)}
+  });
+});
+</script>
 </body>
 </html>
