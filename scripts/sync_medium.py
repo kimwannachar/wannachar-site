@@ -256,6 +256,9 @@ SERIES_PREFIXES = {
     "leadership-da-series-": "Leadership da series",
     "read-leading-change-": "Leading Change",
 }
+# Visitor stats (GoatCounter, no cookies). Account code: wannachar.
+ANALYTICS = ('<script data-goatcounter="https://wannachar.goatcounter.com/count" '
+             'async src="//gc.zgo.at/count.js"></script>')
 CONTENT_START = "<!-- CONTENT:START -->"
 CONTENT_END = "<!-- CONTENT:END -->"
 
@@ -422,6 +425,7 @@ def render_article_page(meta, content_html, extras_html=""):
 
 {SITE_FOOTER}
 {COPY_SCRIPT if extras_html else ""}
+{ANALYTICS}
 </body>
 </html>
 '''
