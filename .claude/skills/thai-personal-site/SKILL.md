@@ -11,7 +11,7 @@ Personal website + article blog for a tech Platform Lead. Content strategy: **Th
 
 1. **All article content and article-facing UI is Thai.** Navigation labels, dates, section headings on Thai pages: Thai.
 2. Set `<html lang="th">` on all Thai pages. If an English page exists (About only, see below), that page uses `lang="en"`.
-3. **The About page is the one exception**: maintain both `/about/` (Thai) and `/en/about/` (English). These are the only pages under `/en/`. Cross-link them with a small text link ("English" / "ภาษาไทย"), not a global language switcher.
+3. **The About page is the one exception**: maintain both `/about/` (Thai) and `/en/about/` (English). The CV follows the same rule: `/cv/` (Thai) and `/en/cv/` (English), cross-linked with hreflang; update both together. These are the only pages under `/en/`. Cross-link them with a small text link ("English" / "ภาษาไทย"), not a global language switcher.
 4. Never machine-translate articles or generate English versions of Thai articles unless the owner explicitly asks. If they later want English content, treat it as a separate article, not a translation pair.
 
 ## URL structure (future-proofing, decide once)
